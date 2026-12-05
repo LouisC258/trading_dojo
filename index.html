@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="五輪交易道場" />
   <meta name="description" content="宮本武藏《五輪書》與《獨行道》XAUUSD 黃金及美股指數期貨 (NQ/ES) 盤感執行與風險管理實戰系統" />
-  <title>五輪書・交易道場 Pro (v2.5) | XAUUSD & 指數期貨實戰系統</title>
+  <title>五輪書・交易道場 Pro (v2.6) | XAUUSD & 指數期貨實戰系統</title>
 
   <!-- Google Fonts: Noto Sans TC, Noto Serif TC, JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -365,74 +365,95 @@
 <body class="font-sans antialiased selection:bg-gold-500/30 selection:text-gold-200">
 
   <!-- ================= 2.5s RANDOMIZED CINEMATIC SPLASH OVERLAY (4 SCRIPTS) ================= -->
-  <div id="splashOverlay" class="splash-hidden no-print" onclick="skipSplashImmediate()" role="dialog" aria-label="五輪書交易道場開場動畫">
-    <!-- Dynamic Stage Injected by JS per Script 1 / 2 / 3 / 4 -->
-    <div id="splashStage" class="relative w-full h-full flex items-center justify-center"></div>
-
-    <!-- Top Floating Script Indicator Pill -->
-    <div class="pointer-events-none absolute top-6 inset-x-0 flex justify-center z-30 px-4">
-      <div class="px-3.5 py-1 rounded-full bg-ink-950/85 border border-gold-500/40 backdrop-blur-md flex items-center gap-2 shadow-xl">
-        <span class="w-1.5 h-1.5 rounded-full bg-gold-400 animate-ping"></span>
-        <span id="splashScriptBadge" class="text-[11px] font-mono tracking-wider text-gold-300">劍意壹・拔刀斬破</span>
-      </div>
+  <div id="splashOverlay" onclick="skipSplashImmediate()" class="splash-hidden bg-[#07080C] flex flex-col justify-between">
+    <!-- Top Floating Bar: Current Script Badge + Tap-to-Skip Hint -->
+    <div class="relative z-30 flex items-center justify-between px-4 sm:px-6 pt-4 sm:pt-5 pointer-events-none">
+      <span id="splashScriptBadge" class="px-3 py-1 rounded-full text-[11px] font-mono bg-ink-900/85 border border-gold-500/40 text-gold-300 shadow-lg backdrop-blur-md">
+        劍意・二天一流
+      </span>
+      <span class="px-2.5 py-1 rounded-full text-[11px] font-mono bg-ink-900/75 border border-white/10 text-gray-400 backdrop-blur-md">
+        點擊任意處跳過 ✕
+      </span>
     </div>
 
-    <!-- Bottom Skip Hint & 2.5s Golden Progress Bar -->
-    <div class="pointer-events-none absolute bottom-6 inset-x-0 flex flex-col items-center gap-3 z-30 px-6">
-      <span class="text-[11px] font-mono text-gray-400/90 tracking-wide px-3 py-1 rounded-full bg-ink-950/70 border border-white/5">
-        點擊任意處即刻跳過 (Tap anywhere to Skip)
-      </span>
-      <div class="w-48 sm:w-64 h-0.5 bg-ink-800 rounded-full overflow-hidden">
-        <div id="splashProgressBar" class="h-full w-full bg-gradient-to-r from-gold-600 via-gold-300 to-jade-400 origin-left splash-progress-fill"></div>
-      </div>
+    <!-- Main Fullscreen Stage for the 4 Animated Scripts -->
+    <div id="splashStage" class="absolute inset-0 z-10 flex items-center justify-center overflow-hidden"></div>
+
+    <!-- Bottom 2.5s Golden Progress Bar -->
+    <div class="relative z-30 w-full h-1 bg-ink-900/80 overflow-hidden pointer-events-none">
+      <div id="splashProgressBar" class="w-full h-full bg-gradient-to-r from-gold-600 via-gold-300 to-jade-400 origin-left"></div>
     </div>
   </div>
 
-  <!-- ================= STICKY TOP HEADER ================= -->
+  <!-- ================= STICKY TOP HEADER (RESPONSIVE 2-ROW MOBILE / 1-ROW DESKTOP) ================= -->
   <header class="sticky top-0 z-40 backdrop-blur-xl bg-ink-950/90 border-b border-gold-500/20">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-2 sm:gap-3">
+    <div class="max-w-7xl mx-auto px-3.5 sm:px-6 py-2.5 md:py-3">
 
-      <!-- Brand Logo (Click Emblem triggers Random Splash Replay w/ Sound!) -->
-      <div class="flex items-center gap-3 min-w-0">
-        <button type="button" onclick="playRandomSplash(true)" title="點擊家紋重播隨機 2.5 秒劍意片頭"
-          class="w-11 h-11 rounded-xl bg-[#07080C] border border-gold-500/45 flex items-center justify-center shadow-[0_0_20px_rgba(212,175,55,0.2)] hover:border-gold-300 hover:scale-105 active:scale-95 transition-all shrink-0 overflow-hidden p-0.5">
-          <div id="headerKamonMount" class="w-full h-full"></div>
-        </button>
+      <!-- Row 1: Brand Identity + Quick Action Buttons (Desktop includes Clock & DST inline) -->
+      <div class="flex items-center justify-between gap-2 sm:gap-3">
 
-        <div class="cursor-pointer min-w-0" onclick="switchTab('dashboard')">
-          <div class="flex items-center gap-2">
-            <h1 class="font-serif font-bold text-base sm:text-xl tracking-wider gold-gradient-text truncate">五輪書・交易道場</h1>
-            <span class="text-[10px] font-mono font-semibold uppercase px-1.5 py-0.5 rounded bg-gold-500/15 text-gold-300 border border-gold-500/35 shrink-0">PRO v2.5</span>
+        <!-- Left: Clickable Kamon Emblem + Full Unclipped Title + Micro Badge -->
+        <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+          <button type="button" onclick="playRandomSplash(true)" title="點擊家紋重播隨機 2.5 秒劍意片頭"
+            class="w-10 h-10 md:w-11 md:h-11 rounded-xl bg-[#07080C] border border-gold-500/45 flex items-center justify-center shadow-[0_0_20px_rgba(212,175,55,0.2)] hover:border-gold-300 hover:scale-105 active:scale-95 transition-all shrink-0 overflow-hidden p-0.5">
+            <div id="headerKamonMount" class="w-full h-full"></div>
+          </button>
+
+          <div class="cursor-pointer min-w-0" onclick="switchTab('dashboard')">
+            <div class="flex items-center gap-1.5 sm:gap-2">
+              <h1 class="font-serif font-bold text-[17px] sm:text-xl tracking-wide sm:tracking-wider gold-gradient-text whitespace-nowrap leading-tight">五輪書・交易道場</h1>
+              <span class="text-[9px] sm:text-[10px] font-mono font-semibold uppercase px-1.5 py-0.5 rounded bg-gold-500/15 text-gold-300 border border-gold-500/35 shrink-0 whitespace-nowrap leading-none">
+                <span class="hidden sm:inline">PRO </span>v2.6
+              </span>
+            </div>
+            <p class="text-[11px] sm:text-xs text-gray-400 hidden md:block truncate mt-0.5">二天一流實戰心法 — XAUUSD 黃金 & 美股指數期貨 (NQ / ES) 風控副駕</p>
           </div>
-          <p class="text-[11px] sm:text-xs text-gray-400 hidden sm:block truncate">二天一流實戰心法 — XAUUSD 黃金 & 美股指數期貨 (NQ / ES) 風控副駕</p>
+        </div>
+
+        <!-- Right: Replay Intro + (Desktop DST & Clock) + PWA Install -->
+        <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+          <!-- Random Splash Intro Replay Button (36x36 compact on mobile, labeled on md+) -->
+          <button type="button" onclick="playRandomSplash(true)" title="隨機播放四套 2.5 秒劍意開場動畫"
+            class="w-9 h-9 md:w-auto md:h-auto md:px-3 md:py-1.5 rounded-xl bg-gold-500/12 hover:bg-gold-500/25 border border-gold-500/40 text-gold-300 text-xs font-medium flex items-center justify-center gap-1.5 transition active:scale-95">
+            <span class="text-sm leading-none">🎬</span>
+            <span class="hidden md:inline whitespace-nowrap">隨機片頭</span>
+          </button>
+
+          <!-- Desktop-Only Inline DST Switcher (>= 768px) -->
+          <button id="dstToggleBtn" onclick="toggleDSTMode()" title="一鍵切換歐美夏令/冬令時間"
+            class="hidden md:flex px-2.5 py-1.5 rounded-xl bg-ink-800/90 hover:bg-ink-700 border border-gold-500/25 text-xs font-mono items-center gap-1.5 transition active:scale-95">
+            <span id="dstBadgeDot" class="w-2 h-2 rounded-full bg-sky-400 shrink-0"></span>
+            <span id="dstLabel" class="text-gray-200 whitespace-nowrap">冬令 EST</span>
+          </button>
+
+          <!-- Desktop-Only Inline HKT Live Clock (>= 768px) -->
+          <div class="hidden md:block px-3 py-1.5 rounded-xl bg-ink-900 border border-ink-700 text-right">
+            <div class="text-[10px] text-gray-400 font-mono leading-none">HKT (UTC+8)</div>
+            <div id="hktClock" class="text-base font-mono font-bold text-gold-300 tabular-nums leading-tight mt-0.5">--:--:--</div>
+          </div>
+
+          <!-- PWA Install Button (36x36 compact on mobile, labeled on xl+) -->
+          <button id="pwaInstallBtn" onclick="openPwaModal()" class="w-9 h-9 md:w-auto md:h-auto md:px-3 md:py-2 rounded-xl bg-ink-800 hover:bg-ink-700 border border-gold-500/35 text-gold-300 text-xs font-semibold flex items-center justify-center gap-1.5 transition active:scale-95" title="安裝道場 App 至主畫面">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V4"/></svg>
+            <span class="hidden xl:inline whitespace-nowrap">安裝 App</span>
+          </button>
         </div>
       </div>
 
-      <!-- Right Controls: Random Splash Replay + DST Switcher + HKT Live Clock + PWA Install -->
-      <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
-        <!-- Dedicated Random Splash Intro Replay Button -->
-        <button type="button" onclick="playRandomSplash(true)" title="隨機播放四套 2.5 秒劍意開場動畫"
-          class="px-2.5 py-1.5 rounded-xl bg-gold-500/12 hover:bg-gold-500/25 border border-gold-500/40 text-gold-300 text-xs font-medium flex items-center gap-1.5 transition active:scale-95">
-          <span class="text-sm leading-none">🎬</span>
-          <span class="hidden sm:inline">隨機片頭</span>
+      <!-- Row 2: Mobile Tactical Ticker Bar (< 768px ONLY) -->
+      <div class="md:hidden pt-1.5 mt-1.5 border-t border-white/5 flex items-center justify-between text-xs font-mono">
+        <button type="button" onclick="toggleDSTMode()" title="一鍵切換歐美夏令/冬令時間"
+          class="px-2.5 py-0.5 rounded-lg bg-ink-800/90 active:bg-ink-700 border border-gold-500/25 flex items-center gap-1.5 transition active:scale-95">
+          <span id="dstBadgeDotMobile" class="w-2 h-2 rounded-full bg-sky-400 shrink-0"></span>
+          <span id="dstLabelMobile" class="text-[11px] text-gray-200 whitespace-nowrap">冬令 EST</span>
         </button>
 
-        <button id="dstToggleBtn" onclick="toggleDSTMode()" title="一鍵切換歐美夏令/冬令時間"
-          class="px-2 sm:px-2.5 py-1.5 rounded-xl bg-ink-800/90 hover:bg-ink-700 border border-gold-500/25 text-xs font-mono flex items-center gap-1.5 transition active:scale-95">
-          <span id="dstBadgeDot" class="w-2 h-2 rounded-full bg-sky-400 shrink-0"></span>
-          <span id="dstLabel" class="text-gray-200 hidden xs:inline sm:inline">冬令 EST</span>
-        </button>
-
-        <div class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-ink-900 border border-ink-700 text-right">
-          <div class="text-[9px] sm:text-[10px] text-gray-400 font-mono leading-none">HKT (UTC+8)</div>
-          <div id="hktClock" class="text-xs sm:text-base font-mono font-bold text-gold-300 tabular-nums leading-tight mt-0.5">--:--:--</div>
+        <div class="flex items-center gap-1.5 text-[11px] tabular-nums">
+          <span class="text-gray-400">HKT (UTC+8)</span>
+          <span id="hktClockMobile" class="font-bold text-gold-300 text-xs">--:--:--</span>
         </div>
-
-        <button id="pwaInstallBtn" onclick="openPwaModal()" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-ink-800 hover:bg-ink-700 border border-gold-500/35 text-gold-300 text-xs font-semibold transition active:scale-95" title="安裝道場 App 至主畫面">
-          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V4"/></svg>
-          <span class="hidden xl:inline">安裝 App</span>
-        </button>
       </div>
+
     </div>
 
     <!-- Desktop 6-Tab Navigation -->
@@ -1227,7 +1248,7 @@
         <div class="flex items-center gap-3">
           <img id="pwaPreviewImg" alt="App Icon Preview" class="w-12 h-12 rounded-xl border border-gold-500/40 shadow-lg" />
           <div>
-            <h3 class="font-serif font-bold text-base text-white">安裝「五輪交易道場 Pro」</h3>
+            <h3 class="font-serif font-bold text-base text-white">安裝「五輪交易道場 Pro v2.6」</h3>
             <p class="text-[11px] text-gray-400">主畫面御用家紋圖示・全螢幕無網址列沉浸模式</p>
           </div>
         </div>
@@ -1482,33 +1503,38 @@
       clearSplashTimers();
       isSplashPlaying = false;
       const overlay = document.getElementById('splashOverlay');
+      if (!overlay) return;
       overlay.style.transition = 'opacity 120ms ease-out';
       overlay.style.opacity = '0';
       setTimeout(() => {
         overlay.classList.add('splash-hidden');
         overlay.style.opacity = '';
         overlay.style.transition = '';
-        document.getElementById('splashStage').innerHTML = '';
+        const stage = document.getElementById('splashStage');
+        if (stage) stage.innerHTML = '';
       }, 120);
     }
 
     function playRandomSplash(userTriggered = false) {
       clearSplashTimers();
-      isSplashPlaying = true;
-
-      const scriptIdx = pickRandomSplashIndex();
-      const meta = SPLASH_SCRIPTS_META[scriptIdx];
       const overlay = document.getElementById('splashOverlay');
       const stage = document.getElementById('splashStage');
       const badgeEl = document.getElementById('splashScriptBadge');
       const progBar = document.getElementById('splashProgressBar');
+      if (!overlay || !stage) return;
 
-      badgeEl.textContent = meta.badge;
+      isSplashPlaying = true;
+      const scriptIdx = pickRandomSplashIndex();
+      const meta = SPLASH_SCRIPTS_META[scriptIdx];
+
+      if (badgeEl) badgeEl.textContent = meta.badge;
 
       // Reset bottom 2.5s progress bar animation cleanly
-      progBar.classList.remove('splash-progress-fill');
-      void progBar.offsetWidth;
-      progBar.classList.add('splash-progress-fill');
+      if (progBar) {
+        progBar.classList.remove('splash-progress-fill');
+        void progBar.offsetWidth;
+        progBar.classList.add('splash-progress-fill');
+      }
 
       overlay.style.opacity = '1';
       overlay.style.transition = '';
@@ -1975,11 +2001,23 @@
       const hh = String(hkt.getHours()).padStart(2, '0');
       const mm = String(hkt.getMinutes()).padStart(2, '0');
       const ss = String(hkt.getSeconds()).padStart(2, '0');
-      document.getElementById('hktClock').textContent = `${hh}:${mm}:${ss}`;
+      const timeStr = `${hh}:${mm}:${ss}`;
+      document.getElementById('hktClock').textContent = timeStr;
+      const mobClockEl = document.getElementById('hktClockMobile');
+      if (mobClockEl) mobClockEl.textContent = timeStr;
 
       const isSummer = getEffectiveSummerDST();
-      document.getElementById('dstLabel').textContent = isSummer ? '夏令 EDT' : '冬令 EST';
-      document.getElementById('dstBadgeDot').className = `w-2 h-2 rounded-full ${isSummer ? 'bg-amber-400' : 'bg-sky-400'}`;
+      const dstText = isSummer ? '夏令 EDT' : '冬令 EST';
+      const dotCls = `w-2 h-2 rounded-full shrink-0 ${isSummer ? 'bg-amber-400' : 'bg-sky-400'}`;
+
+      document.getElementById('dstLabel').textContent = dstText;
+      document.getElementById('dstBadgeDot').className = dotCls;
+
+      const mobDstLabel = document.getElementById('dstLabelMobile');
+      const mobDstDot = document.getElementById('dstBadgeDotMobile');
+      if (mobDstLabel) mobDstLabel.textContent = dstText;
+      if (mobDstDot) mobDstDot.className = dotCls;
+
       const prefLabels = { auto: '模式：自動偵測', winter: '模式：手動冬令', summer: '模式：手動夏令' };
       document.getElementById('dstModeHint').textContent = prefLabels[state.dstPref];
 
@@ -2768,7 +2806,7 @@
     function attachManifest(pngUrl, svgUrl) {
       try {
         const manifest = {
-          name: '五輪書・交易道場 Pro (v2.5)',
+          name: '五輪書・交易道場 Pro (v2.6)',
           short_name: '五輪交易道場',
           description: '宮本武藏《五輪書》與《獨行道》XAUUSD 黃金及指數期貨實戰風控系統',
           start_url: './',
@@ -2791,7 +2829,7 @@
         // Register Offline-Capable Service Worker when served over HTTP/HTTPS
         if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
           const swCode = `
-            const CACHE_NAME = 'gorin-dojo-pro-v2-5';
+            const CACHE_NAME = 'gorin-dojo-pro-v2-6';
             self.addEventListener('install', e => self.skipWaiting());
             self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
             self.addEventListener('fetch', e => {
