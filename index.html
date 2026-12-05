@@ -1,0 +1,2856 @@
+<!DOCTYPE html>
+<html lang="zh-HK" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#07080C" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="五輪交易道場" />
+  <meta name="description" content="宮本武藏《五輪書》與《獨行道》XAUUSD 黃金及美股指數期貨 (NQ/ES) 盤感執行與風險管理實戰系統" />
+  <title>五輪書・交易道場 Pro (v2.5) | XAUUSD & 指數期貨實戰系統</title>
+
+  <!-- Google Fonts: Noto Sans TC, Noto Serif TC, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;600;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Noto Serif TC"', 'serif'],
+            sans: ['"Noto Sans TC"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          },
+          colors: {
+            ink: {
+              950: '#07080C',
+              900: '#0D0F17',
+              800: '#141824',
+              700: '#1E2436',
+              600: '#2B334B'
+            },
+            gold: {
+              200: '#FDF1C8',
+              300: '#F5DF98',
+              400: '#E5C158',
+              500: '#D4AF37',
+              600: '#9F7E1C'
+            },
+            crimson: {
+              300: '#FCA5A5',
+              400: '#F05252',
+              500: '#C93B3B',
+              900: '#3B1216'
+            },
+            jade: {
+              300: '#6EE7B7',
+              400: '#34D399',
+              500: '#10B981',
+              900: '#0A2E23'
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+    * {
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      background-color: #07080C;
+      background-image:
+        radial-gradient(circle at 14% 0%, rgba(212, 175, 55, 0.08) 0%, transparent 42%),
+        radial-gradient(circle at 86% 12%, rgba(16, 185, 129, 0.05) 0%, transparent 38%),
+        radial-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 26px 26px;
+      color: #E5E7EB;
+      padding-bottom: calc(5.2rem + env(safe-area-inset-bottom, 0px));
+      overflow-x: hidden;
+    }
+    @media (min-width: 1024px) {
+      body {
+        padding-bottom: 2.75rem;
+      }
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .zen-card {
+      background: linear-gradient(175deg, rgba(20, 24, 36, 0.93) 0%, rgba(12, 14, 22, 0.97) 100%);
+      border: 1px solid rgba(212, 175, 55, 0.17);
+      box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(12px);
+    }
+    .zen-card-hover {
+      transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .zen-card-hover:hover {
+      border-color: rgba(212, 175, 55, 0.45);
+      transform: translateY(-1px);
+    }
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #FFF3C4 0%, #E5C158 45%, #B88A1E 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    /* Custom Range Input */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      background: #1E2436;
+      border-radius: 999px;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #FFF3C4, #D4AF37);
+      cursor: pointer;
+      border: 2px solid #07080C;
+      box-shadow: 0 0 12px rgba(212, 175, 55, 0.55);
+    }
+    /* Enso Breathing Animation */
+    .enso-circle {
+      transition: transform 4s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.8s ease, box-shadow 0.8s ease;
+    }
+    /* Scrollbar Styling */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #07080C;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #232A3E;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #D4AF37;
+    }
+    /* Smooth Panel Fade */
+    .tab-panel {
+      animation: panelFade 0.22s ease-out;
+    }
+    @keyframes panelFade {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =====================================================================
+       4 CINEMATIC 2.5-SECOND SPLASH INTRO CHOREOGRAPHY STYLES (v2.5)
+       ===================================================================== */
+    #splashOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      overflow: hidden;
+      user-select: none;
+      cursor: pointer;
+    }
+    #splashOverlay.splash-hidden {
+      display: none !important;
+    }
+    .splash-progress-fill {
+      animation: splashProgress 2.5s linear forwards;
+    }
+    @keyframes splashProgress {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+
+    /* --- SCRIPT 1: 拔刀斬破・金環聚氣 (Katana Slash & Enso Draw) --- */
+    .s1-panel-tl {
+      clip-path: polygon(0 0, 100% 0, 0 100%);
+      transition: transform 0.52s cubic-bezier(0.7, 0, 0.2, 1), opacity 0.48s ease;
+    }
+    .s1-panel-br {
+      clip-path: polygon(100% 0, 100% 100%, 0 100%);
+      transition: transform 0.52s cubic-bezier(0.7, 0, 0.2, 1), opacity 0.48s ease;
+    }
+    .s1-split-active .s1-panel-tl {
+      transform: translate(-14%, -14%);
+      opacity: 0;
+    }
+    .s1-split-active .s1-panel-br {
+      transform: translate(14%, 14%);
+      opacity: 0;
+    }
+    .s1-enso-anim .enso-main-stroke {
+      stroke-dasharray: 1150;
+      stroke-dashoffset: 1150;
+      animation: s1DrawEnso 0.72s cubic-bezier(0.35, 0, 0.25, 1) forwards;
+    }
+    @keyframes s1DrawEnso {
+      0% { stroke-dashoffset: 1150; filter: drop-shadow(0 0 18px #FFF3C4); }
+      100% { stroke-dashoffset: 0; filter: drop-shadow(0 0 6px rgba(212,175,55,0.45)); }
+    }
+    .s1-swords-hidden { opacity: 0; transform: translate(-28px, 28px) scale(0.92); }
+    .s1-swords-reveal {
+      animation: s1SwordFlash 0.48s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes s1SwordFlash {
+      0% { opacity: 0; transform: translate(-34px, 34px) scale(0.9); filter: brightness(2.6) drop-shadow(0 0 24px #FFFFFF); }
+      60% { opacity: 1; transform: translate(2px, -2px) scale(1.02); filter: brightness(1.6) drop-shadow(0 0 16px #F6DF96); }
+      100% { opacity: 1; transform: translate(0, 0) scale(1); filter: brightness(1); }
+    }
+    .s1-candle-item { opacity: 0; transform: translateY(22px) scaleY(0.4); transform-origin: center bottom; }
+    .s1-candle-pop {
+      animation: s1CandleRise 0.34s cubic-bezier(0.22, 1.28, 0.36, 1) forwards;
+    }
+    @keyframes s1CandleRise {
+      0% { opacity: 0; transform: translateY(22px) scaleY(0.35); }
+      100% { opacity: 1; transform: translateY(0) scaleY(1); }
+    }
+    .s1-slash-beam {
+      position: absolute;
+      width: 160vmax;
+      height: 3px;
+      background: linear-gradient(90deg, transparent 0%, #FFF8DE 35%, #FFFFFF 50%, #E5C158 65%, transparent 100%);
+      box-shadow: 0 0 28px 6px rgba(255, 243, 196, 0.9);
+      transform: rotate(-42deg) scaleX(0);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .s1-slash-fire {
+      animation: s1BeamCut 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes s1BeamCut {
+      0% { transform: rotate(-42deg) scaleX(0); opacity: 1; }
+      45% { transform: rotate(-42deg) scaleX(1); opacity: 1; }
+      100% { transform: rotate(-42deg) scaleX(1.05); opacity: 0; }
+    }
+
+    /* --- SCRIPT 2: 止水入定・金箔浮雕 (Obsidian & 24K Gold Foil Luxury) --- */
+    .s2-emblem-init {
+      animation: s2BlurEmerge 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes s2BlurEmerge {
+      0% { opacity: 0; filter: blur(15px) brightness(0.35); transform: scale(0.87); }
+      100% { opacity: 1; filter: blur(0px) brightness(1); transform: scale(1); }
+    }
+    .s2-sheen-sweep {
+      animation: s2FoilSweep 1.05s cubic-bezier(0.35, 0, 0.25, 1) forwards;
+    }
+    @keyframes s2FoilSweep {
+      0% { transform: translateX(-390px) translateY(60px); opacity: 0; }
+      20% { opacity: 0.95; }
+      85% { opacity: 0.85; }
+      100% { transform: translateX(390px) translateY(-60px); opacity: 0; }
+    }
+    .s2-velvet-exit {
+      transition: transform 0.68s cubic-bezier(0.33, 1, 0.68, 1), opacity 0.65s ease;
+      transform: scale(1.07);
+      opacity: 0;
+    }
+
+    /* --- SCRIPT 3: 古卷推門・道場開陣 (Japanese Shoji Dojo Doors) --- */
+    .shoji-grid-bg {
+      background-color: #08090E;
+      background-image:
+        linear-gradient(to right, rgba(212, 175, 55, 0.075) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(212, 175, 55, 0.075) 1px, transparent 1px);
+      background-size: 56px 76px;
+    }
+    .s3-door-left, .s3-door-right {
+      transition: transform 0.64s cubic-bezier(0.72, 0, 0.24, 1);
+    }
+    .s3-doors-open .s3-door-left {
+      transform: translateX(-103%);
+    }
+    .s3-doors-open .s3-door-right {
+      transform: translateX(103%);
+    }
+    .s3-crest-lock {
+      animation: s3RotateLock 1.15s cubic-bezier(0.2, 1, 0.3, 1) forwards;
+    }
+    @keyframes s3RotateLock {
+      0% { opacity: 0; transform: rotate(18deg) scale(0.84); }
+      72% { opacity: 1; transform: rotate(-1.5deg) scale(1.02); }
+      100% { opacity: 1; transform: rotate(0deg) scale(1); }
+    }
+    .s3-seam-glow {
+      animation: s3SeamPulse 0.65s ease-in-out forwards;
+    }
+    @keyframes s3SeamPulse {
+      0% { opacity: 0.15; box-shadow: 0 0 0px rgba(212,175,55,0); }
+      55% { opacity: 1; box-shadow: 0 0 36px 4px rgba(246,223,150,0.85); }
+      100% { opacity: 0; }
+    }
+
+    /* --- SCRIPT 4: 流動性覺醒・K線鑄劍 (Liquidity Pulse & Sword Lock) --- */
+    .s4-pulse-line {
+      stroke-dasharray: 900;
+      stroke-dashoffset: 900;
+      animation: s4WaveFlow 0.9s ease-out forwards;
+    }
+    @keyframes s4WaveFlow {
+      to { stroke-dashoffset: 0; }
+    }
+    .s4-candles-live {
+      animation: s4CandleHeartbeat 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      transform-origin: center bottom;
+    }
+    @keyframes s4CandleHeartbeat {
+      0% { opacity: 0; transform: scaleY(0.2); filter: drop-shadow(0 0 18px #10B981); }
+      65% { opacity: 1; transform: scaleY(1.08); filter: drop-shadow(0 0 16px #34D399); }
+      100% { opacity: 1; transform: scaleY(1); filter: drop-shadow(0 0 6px #10B981); }
+    }
+    .s4-sword-drop {
+      animation: s4SwordThrust 0.55s cubic-bezier(0.18, 1.15, 0.32, 1) forwards;
+    }
+    @keyframes s4SwordThrust {
+      0% { opacity: 0; transform: translate(36px, -36px) scale(1.14); }
+      100% { opacity: 1; transform: translate(0, 0) scale(1); }
+    }
+    .s4-enso-lock {
+      animation: s4EnsoClamp 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      transform-origin: center center;
+    }
+    @keyframes s4EnsoClamp {
+      0% { opacity: 0; transform: scale(1.26) rotate(-14deg); }
+      100% { opacity: 1; transform: scale(1) rotate(0deg); }
+    }
+    .s4-zoom-through {
+      transition: transform 0.72s cubic-bezier(0.65, 0, 0.25, 1), opacity 0.68s ease;
+      transform: scale(1.48);
+      opacity: 0;
+    }
+
+    /* Print Stylesheet for Weekly Journal PDF */
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        color: #111827 !important;
+        padding: 0 !important;
+      }
+      header, nav, .no-print, #splashOverlay {
+        display: none !important;
+      }
+      .zen-card {
+        background: #FFFFFF !important;
+        border: 1px solid #D1D5DB !important;
+        box-shadow: none !important;
+        color: #111827 !important;
+        break-inside: avoid;
+      }
+      .text-gray-300, .text-gray-400, .text-gray-200, .text-white {
+        color: #111827 !important;
+      }
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-gold-500/30 selection:text-gold-200">
+
+  <!-- ================= 2.5s RANDOMIZED CINEMATIC SPLASH OVERLAY (4 SCRIPTS) ================= -->
+  <div id="splashOverlay" class="splash-hidden no-print" onclick="skipSplashImmediate()" role="dialog" aria-label="五輪書交易道場開場動畫">
+    <!-- Dynamic Stage Injected by JS per Script 1 / 2 / 3 / 4 -->
+    <div id="splashStage" class="relative w-full h-full flex items-center justify-center"></div>
+
+    <!-- Top Floating Script Indicator Pill -->
+    <div class="pointer-events-none absolute top-6 inset-x-0 flex justify-center z-30 px-4">
+      <div class="px-3.5 py-1 rounded-full bg-ink-950/85 border border-gold-500/40 backdrop-blur-md flex items-center gap-2 shadow-xl">
+        <span class="w-1.5 h-1.5 rounded-full bg-gold-400 animate-ping"></span>
+        <span id="splashScriptBadge" class="text-[11px] font-mono tracking-wider text-gold-300">劍意壹・拔刀斬破</span>
+      </div>
+    </div>
+
+    <!-- Bottom Skip Hint & 2.5s Golden Progress Bar -->
+    <div class="pointer-events-none absolute bottom-6 inset-x-0 flex flex-col items-center gap-3 z-30 px-6">
+      <span class="text-[11px] font-mono text-gray-400/90 tracking-wide px-3 py-1 rounded-full bg-ink-950/70 border border-white/5">
+        點擊任意處即刻跳過 (Tap anywhere to Skip)
+      </span>
+      <div class="w-48 sm:w-64 h-0.5 bg-ink-800 rounded-full overflow-hidden">
+        <div id="splashProgressBar" class="h-full w-full bg-gradient-to-r from-gold-600 via-gold-300 to-jade-400 origin-left splash-progress-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= STICKY TOP HEADER ================= -->
+  <header class="sticky top-0 z-40 backdrop-blur-xl bg-ink-950/90 border-b border-gold-500/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-2 sm:gap-3">
+
+      <!-- Brand Logo (Click Emblem triggers Random Splash Replay w/ Sound!) -->
+      <div class="flex items-center gap-3 min-w-0">
+        <button type="button" onclick="playRandomSplash(true)" title="點擊家紋重播隨機 2.5 秒劍意片頭"
+          class="w-11 h-11 rounded-xl bg-[#07080C] border border-gold-500/45 flex items-center justify-center shadow-[0_0_20px_rgba(212,175,55,0.2)] hover:border-gold-300 hover:scale-105 active:scale-95 transition-all shrink-0 overflow-hidden p-0.5">
+          <div id="headerKamonMount" class="w-full h-full"></div>
+        </button>
+
+        <div class="cursor-pointer min-w-0" onclick="switchTab('dashboard')">
+          <div class="flex items-center gap-2">
+            <h1 class="font-serif font-bold text-base sm:text-xl tracking-wider gold-gradient-text truncate">五輪書・交易道場</h1>
+            <span class="text-[10px] font-mono font-semibold uppercase px-1.5 py-0.5 rounded bg-gold-500/15 text-gold-300 border border-gold-500/35 shrink-0">PRO v2.5</span>
+          </div>
+          <p class="text-[11px] sm:text-xs text-gray-400 hidden sm:block truncate">二天一流實戰心法 — XAUUSD 黃金 & 美股指數期貨 (NQ / ES) 風控副駕</p>
+        </div>
+      </div>
+
+      <!-- Right Controls: Random Splash Replay + DST Switcher + HKT Live Clock + PWA Install -->
+      <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+        <!-- Dedicated Random Splash Intro Replay Button -->
+        <button type="button" onclick="playRandomSplash(true)" title="隨機播放四套 2.5 秒劍意開場動畫"
+          class="px-2.5 py-1.5 rounded-xl bg-gold-500/12 hover:bg-gold-500/25 border border-gold-500/40 text-gold-300 text-xs font-medium flex items-center gap-1.5 transition active:scale-95">
+          <span class="text-sm leading-none">🎬</span>
+          <span class="hidden sm:inline">隨機片頭</span>
+        </button>
+
+        <button id="dstToggleBtn" onclick="toggleDSTMode()" title="一鍵切換歐美夏令/冬令時間"
+          class="px-2 sm:px-2.5 py-1.5 rounded-xl bg-ink-800/90 hover:bg-ink-700 border border-gold-500/25 text-xs font-mono flex items-center gap-1.5 transition active:scale-95">
+          <span id="dstBadgeDot" class="w-2 h-2 rounded-full bg-sky-400 shrink-0"></span>
+          <span id="dstLabel" class="text-gray-200 hidden xs:inline sm:inline">冬令 EST</span>
+        </button>
+
+        <div class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-ink-900 border border-ink-700 text-right">
+          <div class="text-[9px] sm:text-[10px] text-gray-400 font-mono leading-none">HKT (UTC+8)</div>
+          <div id="hktClock" class="text-xs sm:text-base font-mono font-bold text-gold-300 tabular-nums leading-tight mt-0.5">--:--:--</div>
+        </div>
+
+        <button id="pwaInstallBtn" onclick="openPwaModal()" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-ink-800 hover:bg-ink-700 border border-gold-500/35 text-gold-300 text-xs font-semibold transition active:scale-95" title="安裝道場 App 至主畫面">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V4"/></svg>
+          <span class="hidden xl:inline">安裝 App</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Desktop 6-Tab Navigation -->
+    <nav class="hidden lg:block border-t border-ink-800/90 bg-ink-950/75">
+      <div class="max-w-7xl mx-auto px-6 flex items-center gap-1 overflow-x-auto no-scrollbar">
+        <button onclick="switchTab('dashboard')" data-tab="dashboard" class="nav-tab px-4 py-2.5 text-sm font-medium border-b-2 transition flex items-center gap-2 whitespace-nowrap">
+          <span>⛩️ 道場總覽 & 身心自檢</span>
+        </button>
+        <button onclick="switchTab('scrolls')" data-tab="scrolls" class="nav-tab px-4 py-2.5 text-sm font-medium border-b-2 transition flex items-center gap-2 whitespace-nowrap">
+          <span>⚔️ 五輪心法 & 殺著圖解</span>
+        </button>
+        <button onclick="switchTab('checklist')" data-tab="checklist" class="nav-tab px-4 py-2.5 text-sm font-medium border-b-2 transition flex items-center gap-2 whitespace-nowrap">
+          <span>📜 13項實戰檢核</span>
+          <span id="navCheckBadge" class="text-[11px] font-mono px-1.5 py-0.2 rounded-full bg-ink-800 text-gold-400">0/13</span>
+        </button>
+        <button onclick="switchTab('armory')" data-tab="armory" class="nav-tab px-4 py-2.5 text-sm font-medium border-b-2 transition flex items-center gap-2 whitespace-nowrap">
+          <span>🛡️ Prop Firm 護城河 & 止水工具</span>
+        </button>
+        <button onclick="switchTab('journal')" data-tab="journal" class="nav-tab px-4 py-2.5 text-sm font-medium border-b-2 transition flex items-center gap-2 whitespace-nowrap">
+          <span>📊 空之卷・四象限覆盤庫</span>
+        </button>
+        <button onclick="switchTab('dokkodo')" data-tab="dokkodo" class="nav-tab px-4 py-2.5 text-sm font-medium border-b-2 transition flex items-center gap-2 whitespace-nowrap">
+          <span>🕯️ 獨行道 21 戒</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Toast Feedback Banner -->
+  <div id="toast" class="fixed top-20 right-4 z-50 hidden transform transition-all duration-300 px-4 py-2.5 rounded-xl bg-ink-800 border border-gold-500/55 text-xs sm:text-sm text-gold-200 shadow-2xl flex items-center gap-2">
+    <span class="w-2 h-2 rounded-full bg-gold-400"></span>
+    <span id="toastMsg">已儲存</span>
+  </div>
+
+  <!-- ================= MAIN CONTENT CONTAINER ================= -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 pt-5 space-y-6">
+
+    <!-- =========================================================
+         TAB 1: ⛩️ 道場總覽 & 身心自檢 (DASHBOARD + DST RADAR + BIO-CHECK)
+         ========================================================= -->
+    <section id="tab-dashboard" class="tab-panel space-y-6">
+
+      <!-- Dynamic Defensive Stance Alert Banner -->
+      <div id="defensiveAlertBanner" class="hidden rounded-2xl p-4 bg-crimson-900/55 border border-crimson-400/50 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+        <div class="flex items-start gap-3">
+          <span class="text-2xl leading-none mt-0.5">🛡️</span>
+          <div>
+            <h3 class="font-serif font-bold text-crimson-300 text-sm sm:text-base" id="defensiveBannerTitle">武藏「守勢戒備模式」已啟動</h3>
+            <p class="text-xs sm:text-sm text-gray-200 mt-0.5 leading-relaxed" id="defensiveBannerDesc">
+              偵測到身心狀態偏低或帳戶回撤觸及退守線，倉位速算器已自動鎖定減注保護。建議今日只做 A+ 掃盤結構或封刀觀望。
+            </p>
+          </div>
+        </div>
+        <button onclick="switchTab('armory')" class="shrink-0 px-3.5 py-2 rounded-xl bg-crimson-500/25 hover:bg-crimson-500/35 border border-crimson-400/40 text-crimson-200 text-xs font-semibold transition">
+          檢視護城河與調息 →
+        </button>
+      </div>
+
+      <!-- Top 3-Column Tactical Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+
+        <!-- Left (5 cols): HKT KillZone Liquidity Radar + DST Switcher -->
+        <div class="lg:col-span-5 zen-card rounded-2xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-mono uppercase tracking-wider text-gold-400 flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-jade-400 animate-pulse"></span>
+                流動性時段雷達 (KillZone Radar)
+              </span>
+              <button onclick="cycleDSTPreference()" class="text-[11px] text-gray-400 hover:text-gold-300 underline font-mono" id="dstModeHint">
+                模式：自動偵測
+              </button>
+            </div>
+
+            <div class="p-4 rounded-xl bg-ink-950/90 border border-ink-700">
+              <div class="flex items-center justify-between gap-2">
+                <span id="sessionTag" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-gold-500/20 text-gold-300 border border-gold-500/30">計算中...</span>
+                <span id="spreadWarningBadge" class="text-xs font-mono text-jade-400">點差正常</span>
+              </div>
+              <h2 id="sessionTitle" class="font-serif font-bold text-lg sm:text-xl text-white mt-2.5">載入市場時段...</h2>
+              <p id="sessionStrategy" class="text-xs sm:text-sm text-gray-300 mt-1.5 leading-relaxed"></p>
+            </div>
+
+            <!-- 24H Session Schedule Reference -->
+            <div class="mt-4 space-y-2 text-xs font-mono" id="sessionScheduleList">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-ink-800 flex flex-wrap items-center justify-between gap-2 text-[11px] text-gray-400">
+            <span>⚠️ CME 期貨每日交割休市：<strong id="cmeRolloverTime" class="text-crimson-400 font-mono">06:00–07:00 HKT</strong></span>
+            <span>XAU Rollover 闊點差勿追單</span>
+          </div>
+        </div>
+
+        <!-- Center (3 cols): Combat Readiness Ring (70% Checklist + 30% Bio-Check) -->
+        <div class="lg:col-span-3 zen-card rounded-2xl p-5 flex flex-col items-center justify-between text-center">
+          <div class="w-full flex items-center justify-between">
+            <span class="text-xs font-mono uppercase tracking-wider text-gold-400">拔刀準備度</span>
+            <span id="stanceBadge" class="text-[11px] px-2 py-0.5 rounded bg-crimson-500/20 text-crimson-300 border border-crimson-500/30 font-medium">未校準・嚴禁拔刀</span>
+          </div>
+
+          <!-- Circular SVG Gauge -->
+          <div class="relative my-4 flex items-center justify-center">
+            <svg class="w-36 h-36 -rotate-90 transform" viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="50" stroke="#1E2436" stroke-width="9" fill="transparent"/>
+              <circle id="readinessRingCircle" cx="60" cy="60" r="50" stroke="#D4AF37" stroke-width="9"
+                stroke-dasharray="314.16" stroke-dashoffset="314.16" stroke-linecap="round" fill="transparent"
+                class="transition-all duration-500"/>
+            </svg>
+            <div class="absolute inset-0 flex flex-col items-center justify-center">
+              <span id="readinessPercent" class="text-3xl font-mono font-bold text-white tabular-nums">0%</span>
+              <span id="readinessSubtext" class="text-[11px] text-gray-400 mt-0.5 font-mono">檢核 0/13</span>
+            </div>
+          </div>
+
+          <div class="w-full space-y-2">
+            <button onclick="switchTab('checklist')" class="w-full py-2.5 px-3 rounded-xl bg-gold-500 hover:bg-gold-400 text-ink-950 font-bold text-xs sm:text-sm transition shadow-lg shadow-gold-500/15 active:scale-95">
+              前往開盤 13 項檢核 →
+            </button>
+            <p class="text-[11px] text-gray-400">綜合「13項風控檢核 (70%)」與「身心止水度 (30%)」</p>
+          </div>
+        </div>
+
+        <!-- Right (4 cols): 水之卷・開盤前身心狀態自檢 (Bio-Check) -->
+        <div class="lg:col-span-4 zen-card rounded-2xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-mono uppercase tracking-wider text-sky-400">💧 水之卷・身心神經自檢 (Bio-Check)</span>
+              <span id="bioScoreBadge" class="text-xs font-mono font-bold px-2 py-0.5 rounded bg-jade-500/20 text-jade-400">75% 止水</span>
+            </div>
+            <p class="text-xs text-gray-400 mb-4 leading-relaxed">
+              盤感源於前額葉清醒度。開盤前誠實評估，低於 <code class="text-crimson-400 font-mono">60%</code> 自動鎖定 <code class="text-gold-300 font-mono">0.5x</code> 半注守勢：
+            </p>
+
+            <div class="space-y-3.5">
+              <div>
+                <div class="flex justify-between text-xs mb-1">
+                  <span class="text-gray-300">1. 睡眠質素與體能恢復</span>
+                  <span id="bioSleepVal" class="font-mono text-gold-300">4 / 5</span>
+                </div>
+                <input id="bioSleep" type="range" min="1" max="5" step="1" value="4" oninput="updateBioCheck()" class="w-full" />
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs mb-1">
+                  <span class="text-gray-300">2. 當下神經專注度（無腦霧/分心）</span>
+                  <span id="bioFocusVal" class="font-mono text-gold-300">4 / 5</span>
+                </div>
+                <input id="bioFocus" type="range" min="1" max="5" step="1" value="4" oninput="updateBioCheck()" class="w-full" />
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs mb-1">
+                  <span class="text-gray-300">3. 情緒止水度（無生活煩躁/追數慾）</span>
+                  <span id="bioCalmVal" class="font-mono text-gold-300">4 / 5</span>
+                </div>
+                <input id="bioCalm" type="range" min="1" max="5" step="1" value="4" oninput="updateBioCheck()" class="w-full" />
+              </div>
+            </div>
+          </div>
+
+          <div id="bioVerdictBox" class="mt-4 p-3 rounded-xl bg-ink-950 border border-ink-700 text-xs text-gray-300 leading-relaxed">
+            狀態良好：心如止水，可按標準系統執行 A+ 與 B 級交易。
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Row: Miyamoto Musashi Quote Carousel + Prop Shield & Discipline Score Quick Cards -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-7 zen-card rounded-2xl p-5 flex items-center justify-between gap-4 cursor-pointer zen-card-hover" onclick="nextMusashiQuote()">
+          <div class="space-y-1.5">
+            <div class="flex items-center gap-2">
+              <span class="text-[11px] font-mono uppercase px-2 py-0.5 rounded bg-gold-500/15 text-gold-300 border border-gold-500/30">宮本武藏・劍意語錄</span>
+              <span class="text-[11px] text-gray-500">點擊卡片切換下一句</span>
+            </div>
+            <blockquote id="quoteText" class="font-serif text-base sm:text-lg text-white leading-relaxed">
+              「觀之目強，見之目弱；以遠見近，以近見遠。」
+            </blockquote>
+            <p id="quoteTradingNote" class="text-xs text-gray-400 leading-relaxed">
+              Trading 啟示：唔好死盯 M1 K 線同浮動 PnL 跳動（見），要退後睇清高低位流動性池同大週期結構（觀）。
+            </p>
+          </div>
+          <div class="text-gold-500/35 shrink-0 text-3xl font-serif font-black select-none">二天</div>
+        </div>
+
+        <div class="lg:col-span-5 zen-card rounded-2xl p-5 grid grid-cols-2 gap-3">
+          <div class="p-3.5 rounded-xl bg-ink-950 border border-ink-800 flex flex-col justify-between">
+            <span class="text-[11px] text-gray-400">Prop 護城河狀態</span>
+            <div id="dashPropTier" class="text-base font-bold text-jade-400 mt-1">標準進擊 (1.0x)</div>
+            <button onclick="switchTab('armory')" class="text-[11px] text-gold-400 hover:underline text-left mt-2">設定帳戶回撤緩衝 →</button>
+          </div>
+          <div class="p-3.5 rounded-xl bg-ink-950 border border-ink-800 flex flex-col justify-between">
+            <span class="text-[11px] text-gray-400">空之卷・執行紀律分</span>
+            <div id="dashJournalScore" class="text-base font-mono font-bold text-gold-300 mt-1">0 pts (0 單)</div>
+            <button onclick="switchTab('journal')" class="text-[11px] text-gold-400 hover:underline text-left mt-2">記錄今日四象限覆盤 →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TAB 2: ⚔️ 五輪心法 & 三大殺著 SVG 圖解 (SCROLLS + PLAYBOOK)
+         ========================================================= -->
+    <section id="tab-scrolls" class="tab-panel hidden space-y-8">
+
+      <!-- 火之卷・三大殺著視覺化 SVG Playbook Cards -->
+      <div class="space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <span class="text-xs font-mono uppercase tracking-wider text-crimson-400">🔥 火之卷・實戰圖譜 (Visual SVG Playbook)</span>
+            <h2 class="font-serif font-bold text-xl sm:text-2xl text-white mt-0.5">黃金與指數期貨「三大殺著」K線結構圖解</h2>
+          </div>
+          <p class="text-xs text-gray-400">落單前 10 秒肉眼核對：確認自己係獵人，而非機構嘅流動性燃料</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+          <!-- Playbook 1: Asian Range Sweep & Reverse -->
+          <div class="zen-card rounded-2xl p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-gold-500/20 text-gold-300 border border-gold-500/30">殺著壹・待之先</span>
+                <span class="text-[11px] font-mono text-gray-400">最適合：XAUUSD 倫敦盤</span>
+              </div>
+              <h3 class="font-serif font-bold text-lg text-white">亞盤高低點獵殺反轉 (Asian Sweep + MSS)</h3>
+
+              <div class="my-3 rounded-xl bg-ink-950 border border-ink-800 p-3">
+                <svg viewBox="0 0 320 155" class="w-full h-auto">
+                  <rect x="12" y="52" width="115" height="62" fill="rgba(56,189,248,0.08)" stroke="#38BDF8" stroke-dasharray="3 3" stroke-width="1"/>
+                  <text x="16" y="45" fill="#7DD3FC" font-size="9" font-family="monospace">Asian High (BSL 止蝕池)</text>
+                  <line x1="12" y1="52" x2="305" y2="52" stroke="#E5C158" stroke-width="1" stroke-dasharray="4 3"/>
+
+                  <path d="M20 95 L45 70 L70 100 L95 65 L120 88 L148 22 L168 78 L190 92 L222 60 L265 128 L295 140" fill="none" stroke="#9CA3AF" stroke-width="1.8"/>
+                  <circle cx="148" cy="22" r="5" fill="rgba(240,82,82,0.25)" stroke="#F05252" stroke-width="1.5"/>
+                  <text x="157" y="24" fill="#F05252" font-size="9" font-weight="bold">① 假突破掃止蝕 (Sweep)</text>
+
+                  <line x1="115" y1="88" x2="215" y2="88" stroke="#F05252" stroke-width="1.2" stroke-dasharray="2 2"/>
+                  <text x="120" y="103" fill="#FCA5A5" font-size="8.5" font-family="monospace">② M5 實體跌穿結構 (MSS)</text>
+
+                  <rect x="172" y="56" width="68" height="16" fill="rgba(16,185,129,0.2)" stroke="#10B981" stroke-width="1"/>
+                  <circle cx="222" cy="60" r="4.5" fill="#10B981"/>
+                  <text x="192" y="49" fill="#34D399" font-size="9" font-weight="bold">③ 回踩 FVG 空單切入</text>
+
+                  <text x="238" y="16" fill="#FCA5A5" font-size="8" font-family="monospace">SL: 針尖上方</text>
+                  <text x="228" y="147" fill="#34D399" font-size="8.5" font-family="monospace">TP: 亞盤低點 (SSL)</text>
+                </svg>
+              </div>
+
+              <ul class="text-xs text-gray-300 space-y-1.5 leading-relaxed">
+                <li><strong class="text-gold-300">觸發條件：</strong>倫敦開盤急拉刺穿亞盤高點（或前日高 PDH），引誘突破仔追多後迅速收長上影線跌回區間內。</li>
+                <li><strong class="text-jade-400">精準切入：</strong>等 M5 實體跌穿內部頸線出現位移（MSS + FVG），回踩 50% FVG 掛 Limit 單，硬止蝕擺掃盤針尖外。</li>
+              </ul>
+            </div>
+            <div class="mt-3 pt-2.5 border-t border-ink-800 text-[11px] text-crimson-400 font-mono">
+              失效條件：M15 連續兩支飽滿實體企穩亞盤高點之上（真單邊，禁摸頂）
+            </div>
+          </div>
+
+          <!-- Playbook 2: NY Open Judas Swing -->
+          <div class="zen-card rounded-2xl p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-500/30">殺著貳・觀見合一</span>
+                <span class="text-[11px] font-mono text-gray-400">最適合：NQ / ES 美盤開市</span>
+              </div>
+              <h3 class="font-serif font-bold text-lg text-white">美股開盤猶大擺盪 (9:30 EST Judas Swing)</h3>
+
+              <div class="my-3 rounded-xl bg-ink-950 border border-ink-800 p-3">
+                <svg viewBox="0 0 320 155" class="w-full h-auto">
+                  <line x1="75" y1="15" x2="75" y2="142" stroke="#6B7280" stroke-dasharray="3 3" stroke-width="1"/>
+                  <text x="42" y="24" fill="#9CA3AF" font-size="8.5" font-family="monospace">09:30 EST</text>
+                  <line x1="175" y1="15" x2="175" y2="142" stroke="#D4AF37" stroke-dasharray="3 3" stroke-width="1"/>
+                  <text x="148" y="24" fill="#E5C158" font-size="8.5" font-family="monospace">10:00 EST</text>
+
+                  <line x1="35" y1="88" x2="300" y2="88" stroke="#4B5563" stroke-width="1"/>
+                  <text x="14" y="84" fill="#9CA3AF" font-size="8">NY Open 價</text>
+
+                  <path d="M25 88 L75 88 L102 132 L125 118 L142 136 L175 72 L202 86 L255 34 L295 22" fill="none" stroke="#E5E7EB" stroke-width="2"/>
+
+                  <ellipse cx="122" cy="130" rx="30" ry="14" fill="rgba(240,82,82,0.18)" stroke="#F05252" stroke-width="1.2"/>
+                  <text x="80" y="151" fill="#FCA5A5" font-size="8.5" font-weight="bold">① 9:30 急殺誘空掃 SSL</text>
+
+                  <circle cx="202" cy="86" r="4.5" fill="#10B981"/>
+                  <text x="190" y="104" fill="#34D399" font-size="9" font-weight="bold">② 10:00 企穩開盤價回踩買入</text>
+                  <text x="225" y="25" fill="#E5C158" font-size="9" font-weight="bold">③ 順大週期真趨勢推進</text>
+                </svg>
+              </div>
+
+              <ul class="text-xs text-gray-300 space-y-1.5 leading-relaxed">
+                <li><strong class="text-gold-300">觸發條件：</strong>大週期（H4/D1）偏多，但 9:30 EST 現貨開盤頭 15–20 分鐘機構算法故意向下急插掃清盤前低點（Pre-market Low）。</li>
+                <li><strong class="text-jade-400">精準切入：</strong>耐心等到 9:50–10:00 EST 宏觀數據消化後，價格強勢收回 NY Open 開盤價之上並回踩支撐，順真方向出擊。</li>
+              </ul>
+            </div>
+            <div class="mt-3 pt-2.5 border-t border-ink-800 text-[11px] text-crimson-400 font-mono">
+              嚴禁：9:30–9:40 頭十分鐘喺雙向洗盤區市價追漲殺跌
+            </div>
+          </div>
+
+          <!-- Playbook 3: Post-News Wave 2 -->
+          <div class="zen-card rounded-2xl p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-jade-500/20 text-jade-300 border border-jade-500/30">殺著參・體體之先</span>
+                <span class="text-[11px] font-mono text-gray-400">最適合：CPI / NFP 數據後</span>
+              </div>
+              <h3 class="font-serif font-bold text-lg text-white">重大數據洗盤後二次結構 (Post-News Wave 2)</h3>
+
+              <div class="my-3 rounded-xl bg-ink-950 border border-ink-800 p-3">
+                <svg viewBox="0 0 320 155" class="w-full h-auto">
+                  <rect x="72" y="20" width="36" height="120" fill="rgba(240,82,82,0.08)"/>
+                  <line x1="90" y1="22" x2="90" y2="138" stroke="#F05252" stroke-width="2.2"/>
+                  <rect x="85" y="65" width="10" height="32" fill="#F05252"/>
+                  <text x="32" y="17" fill="#FCA5A5" font-size="8.5" font-weight="bold">① 數據秒間雙巴天地針 (禁區)</text>
+
+                  <line x1="90" y1="45" x2="295" y2="45" stroke="#34D399" stroke-dasharray="4 3" stroke-width="1"/>
+                  <path d="M90 80 L118 96 L145 55 L175 36 L205 52 L265 18 L295 14" fill="none" stroke="#E5E7EB" stroke-width="1.8"/>
+
+                  <circle cx="205" cy="52" r="4.5" fill="#D4AF37"/>
+                  <text x="160" y="72" fill="#E5C158" font-size="9" font-weight="bold">② 等 15 分鐘點差回復＋回踩結構</text>
+                  <text x="214" y="34" fill="#34D399" font-size="9" font-weight="bold">③ 食第二波機構真趨勢</text>
+                </svg>
+              </div>
+
+              <ul class="text-xs text-gray-300 space-y-1.5 leading-relaxed">
+                <li><strong class="text-gold-300">觸發條件：</strong>CPI / NFP / 聯儲局議息公佈前 5 分鐘空手觀望，避開滑點（Slippage）同上下插針雙巴。</li>
+                <li><strong class="text-jade-400">精準切入：</strong>等公佈後 10–15 分鐘第一支 M15 收線確立高低邊界、Broker 點差回復正常，順實體突破方向等回踩切入第二波。</li>
+              </ul>
+            </div>
+            <div class="mt-3 pt-2.5 border-t border-ink-800 text-[11px] text-crimson-400 font-mono">
+              嚴禁：數據公佈前掛雙向 Stop 單賭大細（滑點必傷護城河）
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filterable Five Scrolls Deep-Dive Cards -->
+      <div class="space-y-4 pt-4 border-t border-ink-800">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <h2 class="font-serif font-bold text-xl text-white">《五輪書》五卷心法與風控全解構</h2>
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1" id="scrollFilterBar">
+            <button onclick="filterScrolls('all')" data-scroll="all" class="scroll-pill px-3 py-1.5 rounded-full text-xs font-bold bg-gold-500 text-ink-950">全五卷</button>
+            <button onclick="filterScrolls('earth')" data-scroll="earth" class="scroll-pill px-3 py-1.5 rounded-full text-xs font-medium bg-ink-800 text-gray-300">地之卷</button>
+            <button onclick="filterScrolls('water')" data-scroll="water" class="scroll-pill px-3 py-1.5 rounded-full text-xs font-medium bg-ink-800 text-gray-300">水之卷</button>
+            <button onclick="filterScrolls('fire')" data-scroll="fire" class="scroll-pill px-3 py-1.5 rounded-full text-xs font-medium bg-ink-800 text-gray-300">火之卷</button>
+            <button onclick="filterScrolls('wind')" data-scroll="wind" class="scroll-pill px-3 py-1.5 rounded-full text-xs font-medium bg-ink-800 text-gray-300">風之卷</button>
+            <button onclick="filterScrolls('void')" data-scroll="void" class="scroll-pill px-3 py-1.5 rounded-full text-xs font-medium bg-ink-800 text-gray-300">空之卷</button>
+          </div>
+        </div>
+
+        <div id="scrollsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TAB 3: 📜 13項實戰風控檢核表 (13-ITEM CHECKLIST)
+         ========================================================= -->
+    <section id="tab-checklist" class="tab-panel hidden space-y-5">
+      <div class="zen-card rounded-2xl p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-mono uppercase text-gold-400">Daily Execution Protocol</span>
+          <h2 class="font-serif font-bold text-xl sm:text-2xl text-white mt-0.5">《五輪書》XAUUSD & 指數期貨 13 項風控檢核</h2>
+          <p class="text-xs text-gray-400 mt-1">每次開 MT5 / TradingView 落單前逐項核實，進度自動儲存在本機</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="copyChecklistMarkdown()" class="px-3.5 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-ink-950 text-xs font-bold transition active:scale-95">
+            📋 複製 Markdown 紀錄
+          </button>
+          <button onclick="openResetModal('checklist')" class="px-3.5 py-2 rounded-xl bg-crimson-500/15 hover:bg-crimson-500/25 border border-crimson-500/30 text-xs text-crimson-300 font-medium transition active:scale-95">
+            🔄 重置新交易日
+          </button>
+        </div>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="checklistCatBar">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Checklist Items Container -->
+      <div id="checklistContainer" class="space-y-3">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Pre-market Liquidity Note -->
+      <div class="zen-card rounded-2xl p-5 space-y-2">
+        <label for="dailyChecklistNote" class="text-xs font-mono uppercase text-gold-400 block">
+          📝 今日盤前偏見與關鍵流動性位備忘 (PDH / PDL / Asian High-Low)
+        </label>
+        <textarea id="dailyChecklistNote" oninput="saveChecklistNote()" rows="3"
+          placeholder="例如：今日 H4 偏多，關注倫敦盤掃穿 Asian Low (2642.5) 後嘅 M5 MSS 多單機會；21:30 留意美國初請失業金數據..."
+          class="w-full rounded-xl bg-ink-950 border border-ink-700 focus:border-gold-500/60 p-3.5 text-sm text-gray-200 outline-none resize-y leading-relaxed"></textarea>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TAB 4: 🛡️ PROP FIRM 護城河 & 止水工具箱 (ARMORY)
+         ========================================================= -->
+    <section id="tab-armory" class="tab-panel hidden space-y-6">
+
+      <!-- Prop Firm Drawdown Buffer Tracker & 武藏退守減注法則 -->
+      <div class="zen-card rounded-2xl p-5 sm:p-6 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-ink-800 pb-4">
+          <div>
+            <span class="text-xs font-mono uppercase text-gold-400">🏯 地之卷強化・Prop Firm 護城河 (Drawdown Shield)</span>
+            <h2 class="font-serif font-bold text-xl text-white mt-0.5">最大回撤緩衝與「武藏退守減注法則」</h2>
+          </div>
+          <span id="propShieldBadge" class="self-start sm:self-auto px-3 py-1 rounded-full text-xs font-mono font-bold bg-jade-500/20 text-jade-400 border border-jade-500/30">
+            標準進擊階梯 (1.0x 風險)
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div>
+            <label class="text-xs text-gray-400 block mb-1">初始帳戶規模 Initial Size ($)</label>
+            <input id="propInitSize" type="number" value="100000" oninput="calcPropBuffer()"
+              class="w-full rounded-xl bg-ink-950 border border-ink-700 px-3 py-2.5 text-sm font-mono text-white outline-none focus:border-gold-500 tabular-nums" />
+          </div>
+          <div>
+            <label class="text-xs text-gray-400 block mb-1">目前帳戶淨值 Current Equity ($)</label>
+            <input id="propCurrEquity" type="number" value="100000" oninput="calcPropBuffer()"
+              class="w-full rounded-xl bg-ink-950 border border-ink-700 px-3 py-2.5 text-sm font-mono text-white outline-none focus:border-gold-500 tabular-nums" />
+          </div>
+          <div>
+            <label class="text-xs text-gray-400 block mb-1">每日最大虧損上限 Daily DD (%)</label>
+            <input id="propDailyDDPct" type="number" step="0.5" value="5" oninput="calcPropBuffer()"
+              class="w-full rounded-xl bg-ink-950 border border-ink-700 px-3 py-2.5 text-sm font-mono text-white outline-none focus:border-gold-500 tabular-nums" />
+          </div>
+          <div>
+            <label class="text-xs text-gray-400 block mb-1">總最大回撤上限 Max DD (%)</label>
+            <input id="propMaxDDPct" type="number" step="0.5" value="10" oninput="calcPropBuffer()"
+              class="w-full rounded-xl bg-ink-950 border border-ink-700 px-3 py-2.5 text-sm font-mono text-white outline-none focus:border-gold-500 tabular-nums" />
+          </div>
+        </div>
+
+        <!-- Buffer Metrics Readout -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="p-4 rounded-xl bg-ink-950 border border-ink-800">
+            <div class="text-xs text-gray-400">目前累計回撤 (Current Drawdown)</div>
+            <div id="propCurrDDDisplay" class="text-xl font-mono font-bold text-jade-400 mt-1 tabular-nums">$0 (0.00%)</div>
+            <div class="w-full h-2 bg-ink-800 rounded-full mt-2 overflow-hidden">
+              <div id="propDDBar" class="h-full bg-jade-500 transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-ink-950 border border-ink-800">
+            <div class="text-xs text-gray-400">距離爆煲剩餘總緩衝 (Remaining Buffer)</div>
+            <div id="propRemBufferDisplay" class="text-xl font-mono font-bold text-gold-300 mt-1 tabular-nums">$10,000</div>
+            <div id="propFloorPriceDisplay" class="text-[11px] font-mono text-gray-400 mt-1">帳戶爆煲底線：$90,000</div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-ink-950 border border-ink-800">
+            <div class="text-xs text-gray-400">可承受連敗次數 (R-Buffer 安全墊)</div>
+            <div id="propRBufferDisplay" class="text-xl font-mono font-bold text-sky-400 mt-1 tabular-nums">20.0 R</div>
+            <div class="text-[11px] text-gray-400 mt-1">退守法則：回撤 ≥3% 自動 0.5x；≥6% 自動 0.25x</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Position Sizing Calculator + Enso Breathing + Anti-Tilt Cooldown -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+
+        <!-- Position Sizing & R:R Verdict Calculator -->
+        <div class="lg:col-span-6 zen-card rounded-2xl p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-mono uppercase text-gold-400">⚖️ 地之卷・量材授官</span>
+              <h3 class="font-serif font-bold text-lg text-white">倉位手數與 R:R 裁決速算器</h3>
+            </div>
+            <span id="calcActiveMultiplierTag" class="text-[11px] font-mono px-2.5 py-1 rounded-lg bg-ink-800 text-gold-300 border border-gold-500/30">
+              綜合風控倍數: 1.00x
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="text-xs text-gray-400 block mb-1">交易品種</label>
+              <select id="calcInstrument" onchange="calculatePosition()" class="w-full rounded-xl bg-ink-950 border border-ink-700 px-3 py-2.5 text-xs sm:text-sm text-white outline-none focus:border-gold-500">
+                <option value="XAUUSD">XAUUSD 黃金 ($100/手/$1波動)</option>
+                <option value="MNQ">MNQ 微型納指 ($2/點)</option>
+                <option value="NQ">NQ 標準納指 ($20/點)</option>
+                <option value="MES">MES 微型標普 ($5/點)</option>
+                <option value="ES">ES 標準標普 ($50/點)</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-xs text-gray-400 block mb-1">Setup 級別（量材而用）</label>
+              <select id="calcSetupGrade" onchange="calculatePosition()" class="w-full rounded-xl bg-ink-950 border border-ink-700 px-3 py-2.5 text-xs sm:text-sm text-white outline-none focus:border-gold-500">
+                <option value="1">A+ 順勢掃盤標準局 (100%)</option>
+                <option value="0.5">B 級逆勢 / 盤整局 (自動減半 50%)</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-xs text-gray-400 block mb-1">基準單筆風險 Base Risk (%)</label>
+              <input id="calcBaseRiskPct" type="number" step="0.1" value="0.5" oninput="calculatePosition()"
+                class="w-full rounded-xl bg-ink-950 border border-ink-700 px-3 py-2.5 text-sm font-mono text-white outline-none focus:border-gold-500 tabular-nums" />
+            </div>
+            <div>
+              <label class="text-xs text-gray-400 block mb-1">止蝕距離 (SL 點數，如黃金 5.0)</label>
+              <input id="calcSLDist" type="number" step="0.5" value="5" oninput="calculatePosition()"
+                class="w-full rounded-xl bg-ink-950 border border-crimson-500/40 px-3 py-2.5 text-sm font-mono text-white outline-none focus:border-crimson-400 tabular-nums" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="text-xs text-gray-400 block mb-1">目標止盈距離 (TP 點數，檢驗是否 ≥ 1:2 R:R)</label>
+              <input id="calcTPDist" type="number" step="0.5" value="12" oninput="calculatePosition()"
+                class="w-full rounded-xl bg-ink-950 border border-jade-500/40 px-3 py-2.5 text-sm font-mono text-white outline-none focus:border-jade-400 tabular-nums" />
+            </div>
+          </div>
+
+          <!-- Verdict Box -->
+          <div id="calcResultBox" class="p-4 rounded-xl bg-ink-950 border border-gold-500/30 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs text-gray-400">經護城河與身心校準後實際可冒風險：</span>
+              <span id="calcFinalRiskUSD" class="font-mono font-bold text-gold-300 text-base tabular-nums">$500 (0.50%)</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-xs text-gray-400">建議落單手數 / 合約上限：</span>
+              <span id="calcRecommendedSize" class="font-mono font-bold text-xl text-white tabular-nums">1.00 Lots (標準手)</span>
+            </div>
+            <div class="flex items-center justify-between pt-2.5 border-t border-ink-800">
+              <span class="text-xs text-gray-400">預估盈虧比 (R:R Ratio) 裁決：</span>
+              <span id="calcRRBadge" class="font-mono font-bold text-sm text-jade-400 tabular-nums">1 : 2.40 ✅ 合規准許出擊</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 6 Cols: Box Breathing + Anti-Tilt Cooldown -->
+        <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-5">
+
+          <!-- 水之卷・圓相止水調息 (4-4-4-4) -->
+          <div class="zen-card rounded-2xl p-5 flex flex-col items-center justify-between text-center">
+            <div class="w-full text-left">
+              <span class="text-xs font-mono uppercase text-sky-400">💧 水之卷・止水調息</span>
+              <h3 class="font-serif font-bold text-base text-white mt-0.5">4-4-4-4 圓相盒式呼吸</h3>
+              <p class="text-[11px] text-gray-400 mt-1">開盤心跳加速或手痕想追單時，跟隨圓相吸屏呼止平復前額葉。</p>
+            </div>
+
+            <div class="my-5 relative flex items-center justify-center h-36 w-36">
+              <div id="ensoCircle" class="enso-circle w-24 h-24 rounded-full border-4 border-sky-400/60 bg-sky-500/10 flex flex-col items-center justify-center shadow-lg">
+                <span id="breathPhaseText" class="font-serif font-bold text-sm text-white">準備調息</span>
+              </div>
+            </div>
+
+            <button id="breathBtn" onclick="toggleBreathing()" class="w-full py-2.5 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-sky-300 text-xs font-semibold transition active:scale-95">
+              開始 4 秒止水調息
+            </button>
+          </div>
+
+          <!-- 火之卷・枕頭壓制 30 分鐘強制冷靜 -->
+          <div class="zen-card rounded-2xl p-5 flex flex-col items-center justify-between text-center">
+            <div class="w-full text-left">
+              <span class="text-xs font-mono uppercase text-crimson-400">🔥 火之卷・枕頭壓制</span>
+              <h3 class="font-serif font-bold text-base text-white mt-0.5">連輸兩單強制封刀計時</h3>
+              <p class="text-[11px] text-gray-400 mt-1">啟動即響起 528Hz 禪鐘，強制離開螢幕 30 分鐘截斷報復性交易。</p>
+            </div>
+
+            <div class="my-5">
+              <div id="tiltTimerDisplay" class="text-4xl font-mono font-bold text-white tabular-nums">30:00</div>
+              <p id="tiltStatusSub" class="text-xs text-gray-400 mt-2 leading-relaxed">連輸兩筆或出現報復心態時啟動，截斷上頭 Tilt</p>
+            </div>
+
+            <div class="w-full flex gap-2">
+              <button id="tiltStartBtn" onclick="toggleTiltTimer()" class="flex-1 py-2.5 rounded-xl bg-crimson-500/25 hover:bg-crimson-500/35 border border-crimson-400/40 text-crimson-200 text-xs font-semibold transition active:scale-95">
+                啟動封刀 30 分鐘
+              </button>
+              <button onclick="resetTiltTimer()" class="px-3 py-2.5 rounded-xl bg-ink-800 hover:bg-ink-700 text-gray-300 text-xs transition">
+                重置
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TAB 5: 📊 空之卷・四象限執行力覆盤庫 (4-QUADRANT JOURNAL)
+         ========================================================= -->
+    <section id="tab-journal" class="tab-panel hidden space-y-6">
+
+      <!-- Analytics Summary & Export Controls -->
+      <div class="zen-card rounded-2xl p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <span class="text-xs font-mono uppercase text-gold-400">🌌 空之卷・重過程輕結果 (Process Over Outcome)</span>
+            <h2 class="font-serif font-bold text-xl sm:text-2xl text-white mt-0.5">四象限執行力計分卡與心魔統計庫</h2>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 no-print">
+            <button onclick="exportJournalCSV()" class="px-3 py-1.5 rounded-lg bg-ink-800 hover:bg-ink-700 border border-gold-500/30 text-xs text-gold-300 transition">⬇ 匯出 CSV</button>
+            <button onclick="exportJournalJSON()" class="px-3 py-1.5 rounded-lg bg-ink-800 hover:bg-ink-700 border border-ink-600 text-xs text-gray-300 transition">⬇ 備份 JSON</button>
+            <button onclick="window.print()" class="px-3 py-1.5 rounded-lg bg-ink-800 hover:bg-ink-700 border border-ink-600 text-xs text-gray-300 transition">🖨️ 列印 / PDF 週報</button>
+          </div>
+        </div>
+
+        <!-- 4 Quadrant Summary Cards -->
+        <div class="grid grid-cols-2 lg:grid-cols-5 gap-3">
+          <div class="p-3.5 rounded-xl bg-ink-950 border border-gold-500/30">
+            <div class="text-[11px] text-gray-400">總執行紀律積分</div>
+            <div id="statTotalScore" class="text-2xl font-mono font-bold text-gold-300 mt-1 tabular-nums">0 pts</div>
+            <div id="statGoodRate" class="text-[11px] text-gray-400 mt-0.5">知行合一率: --%</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-jade-900/35 border border-jade-500/30">
+            <div class="text-[11px] text-jade-300">① 正道之勝 (Good Win)</div>
+            <div id="statQ1" class="text-xl font-mono font-bold text-jade-400 mt-1 tabular-nums">0 單</div>
+            <div class="text-[10px] text-gray-400 mt-0.5">跟足系統贏錢 (+10分)</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-sky-950/35 border border-sky-500/30">
+            <div class="text-[11px] text-sky-300">② 兵家常事 (Good Loss)</div>
+            <div id="statQ2" class="text-xl font-mono font-bold text-sky-400 mt-1 tabular-nums">0 單</div>
+            <div class="text-[10px] text-gray-400 mt-0.5">跟足系統止蝕 (+8分 獎勵!)</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-amber-950/35 border border-amber-500/40">
+            <div class="text-[11px] text-amber-300">③ 僥倖毒藥 (Bad Win)</div>
+            <div id="statQ3" class="text-xl font-mono font-bold text-amber-400 mt-1 tabular-nums">0 單</div>
+            <div class="text-[10px] text-amber-200/80 mt-0.5">違規好彩贏錢 (-15分 最危險!)</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-crimson-900/35 border border-crimson-500/40 col-span-2 lg:col-span-1">
+            <div class="text-[11px] text-crimson-300">④ 破戒人禍 (Bad Loss)</div>
+            <div id="statQ4" class="text-xl font-mono font-bold text-crimson-400 mt-1 tabular-nums">0 單</div>
+            <div class="text-[10px] text-gray-400 mt-0.5">衝動違規輸錢 (-10分)</div>
+          </div>
+        </div>
+
+        <!-- Top Demon Diagnosis Radar -->
+        <div class="p-3.5 rounded-xl bg-ink-950 border border-ink-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <span class="text-xs text-gray-400">👹 近期頭號心魔盲點診斷：</span>
+          <span id="topDemonDiagnosis" class="text-xs sm:text-sm font-semibold text-gold-300">尚無違規紀錄 — 保持無心執行</span>
+        </div>
+      </div>
+
+      <!-- 5-Second Logger + History List -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+
+        <!-- Entry Logger (5 Cols) -->
+        <div class="lg:col-span-5 zen-card rounded-2xl p-5 space-y-4 no-print">
+          <h3 class="font-serif font-bold text-lg text-white">➕ 5秒極速記錄交易執行</h3>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="text-xs text-gray-400 block mb-1">品種與方向</label>
+              <select id="jAsset" class="w-full rounded-xl bg-ink-950 border border-ink-700 px-3 py-2 text-xs sm:text-sm text-white outline-none focus:border-gold-500">
+                <option value="XAUUSD Long">XAUUSD 做多 (Long)</option>
+                <option value="XAUUSD Short">XAUUSD 做空 (Short)</option>
+                <option value="NQ/MNQ Long">NQ/MNQ 做多 (Long)</option>
+                <option value="NQ/MNQ Short">NQ/MNQ 做空 (Short)</option>
+                <option value="ES/MES Long">ES/MES 做多 (Long)</option>
+                <option value="ES/MES Short">ES/MES 做空 (Short)</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-xs text-gray-400 block mb-1">盈虧結果 (R 或 USD)</label>
+              <input id="jPnL" type="text" placeholder="如 +2.4R 或 -$250"
+                class="w-full rounded-xl bg-ink-950 border border-ink-700 px-3 py-2 text-xs sm:text-sm font-mono text-white outline-none focus:border-gold-500" />
+            </div>
+          </div>
+
+          <div>
+            <label class="text-xs text-gray-400 block mb-1.5">四象限本質定性（誠實面對自己）</label>
+            <div class="grid grid-cols-2 gap-2" id="quadrantSelector">
+              <button type="button" onclick="selectQuadrant('Q1')" data-q="Q1" class="q-btn p-2.5 rounded-xl border text-left text-xs transition">
+                <div class="font-bold">① 正道之勝 (+10)</div>
+                <div class="text-[10px] opacity-80">跟足系統贏錢</div>
+              </button>
+              <button type="button" onclick="selectQuadrant('Q2')" data-q="Q2" class="q-btn p-2.5 rounded-xl border text-left text-xs transition">
+                <div class="font-bold">② 兵家常事 (+8)</div>
+                <div class="text-[10px] opacity-80">跟足規則正常止蝕</div>
+              </button>
+              <button type="button" onclick="selectQuadrant('Q3')" data-q="Q3" class="q-btn p-2.5 rounded-xl border text-left text-xs transition">
+                <div class="font-bold">③ 僥倖毒藥 (-15)</div>
+                <div class="text-[10px] opacity-80">扛單/違規好彩贏錢</div>
+              </button>
+              <button type="button" onclick="selectQuadrant('Q4')" data-q="Q4" class="q-btn p-2.5 rounded-xl border text-left text-xs transition">
+                <div class="font-bold">④ 破戒人禍 (-10)</div>
+                <div class="text-[10px] opacity-80">FOMO/違規輸錢</div>
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <label class="text-xs text-gray-400 block mb-1">觸犯邊一卷心魔？（守紀律揀「無違規」）</label>
+            <select id="jDemon" class="w-full rounded-xl bg-ink-950 border border-ink-700 px-3 py-2 text-xs sm:text-sm text-white outline-none focus:border-gold-500">
+              <option value="無違規・知行合一">✅ 無違規・完全跟足五輪紀律</option>
+              <option value="地之卷：重倉過大 / 無設硬止蝕">⛰️ 地之卷：重倉過大 / 無設硬止蝕</option>
+              <option value="水之卷：死牛一邊頸 / 提早驚青平倉">💧 水之卷：死牛一邊頸 / 提早驚青平倉</option>
+              <option value="火之卷：唔等 Sweep 搶入 / 報復性追單">🔥 火之卷：唔等 Sweep 搶入 / 報復性追單</option>
+              <option value="風之卷：垃圾時間手痕 / 賭數據大細">🌪️ 風之卷：垃圾時間手痕 / 賭數據大細</option>
+              <option value="空之卷：同倉位談戀愛死扛過夜">🌌 空之卷：同倉位談戀愛死扛過夜</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="text-xs text-gray-400 block mb-1">一句覆盤筆記</label>
+            <input id="jNote" type="text" placeholder="例如：倫敦開盤等齊 Sweep + M5 MSS 先入，嚴守 1:2.5 出場"
+              class="w-full rounded-xl bg-ink-950 border border-ink-700 px-3 py-2 text-xs sm:text-sm text-white outline-none focus:border-gold-500" />
+          </div>
+
+          <button onclick="addJournalEntry()" class="w-full py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-ink-950 font-bold text-sm transition active:scale-95">
+            寫入道場覆盤庫
+          </button>
+        </div>
+
+        <!-- History List (7 Cols) -->
+        <div class="lg:col-span-7 zen-card rounded-2xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-serif font-bold text-lg text-white">歷史執行紀錄</h3>
+              <button onclick="openResetModal('journal')" class="text-[11px] text-gray-500 hover:text-crimson-400 no-print">清空紀錄</button>
+            </div>
+            <div id="journalList" class="space-y-2.5 max-h-[520px] overflow-y-auto pr-1">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TAB 6: 🕯️ 獨行道 21 戒 (DOKKODO 21 PRECEPTS)
+         ========================================================= -->
+    <section id="tab-dokkodo" class="tab-panel hidden space-y-6">
+
+      <!-- Zen Card Draw Spotlight -->
+      <div class="zen-card rounded-2xl p-6 text-center space-y-4 relative overflow-hidden">
+        <div class="max-w-2xl mx-auto space-y-3">
+          <span class="text-xs font-mono uppercase tracking-widest text-gold-400">宮本武藏臨終絕筆（1645年）</span>
+          <h2 class="font-serif font-bold text-2xl sm:text-3xl gold-gradient-text">《獨行道》二十一條・交易員防爆倉戒律</h2>
+          <p class="text-xs sm:text-sm text-gray-300">武藏圓寂前七日寫下嘅 21 條自律鐵則，字字斬斷人性貪嗔痴與沉沒成本執念。</p>
+
+          <div id="dokkodoSpotlight" class="mt-4 p-5 rounded-2xl bg-ink-950/95 border border-gold-500/40 shadow-2xl space-y-2 transition-all duration-200">
+            <div id="dokkodoSpotNum" class="text-xs font-mono text-gold-400">第四戒</div>
+            <div id="dokkodoSpotOrig" class="font-serif font-bold text-xl sm:text-2xl text-white">「輕吾身而重萬法。」</div>
+            <p id="dokkodoSpotTrans" class="text-xs sm:text-sm text-gray-300 leading-relaxed pt-1">
+              Trading 戒律：放下「我要證明自己睇啱」嘅面子與自尊，無條件服從市場客觀價格行為與風控規則。打止蝕只係系統保護費，唔係否定你個人價值。
+            </p>
+          </div>
+
+          <button onclick="drawRandomDokkodo()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-ink-950 font-bold text-xs sm:text-sm transition shadow-lg shadow-gold-500/20 active:scale-95">
+            🎴 開盤拔刀問心（隨機抽一戒・響禪鐘）
+          </button>
+        </div>
+      </div>
+
+      <!-- Full 21 Precepts Grid -->
+      <div id="dokkodoGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= MOBILE BOTTOM GLASSMORPHISM 6-TAB BAR ================= -->
+  <nav class="lg:hidden fixed bottom-0 inset-x-0 z-40 backdrop-blur-xl bg-ink-950/92 border-t border-gold-500/20 pb-[env(safe-area-inset-bottom,0px)] no-print">
+    <div class="grid grid-cols-6 py-1.5 px-1 text-center">
+      <button onclick="switchTab('dashboard')" data-tab="dashboard" class="mob-tab flex flex-col items-center py-1 text-[10px] gap-0.5">
+        <span class="text-base leading-none">⛩️</span><span>總覽</span>
+      </button>
+      <button onclick="switchTab('scrolls')" data-tab="scrolls" class="mob-tab flex flex-col items-center py-1 text-[10px] gap-0.5">
+        <span class="text-base leading-none">⚔️</span><span>殺著</span>
+      </button>
+      <button onclick="switchTab('checklist')" data-tab="checklist" class="mob-tab flex flex-col items-center py-1 text-[10px] gap-0.5">
+        <span class="text-base leading-none">📜</span><span>檢核</span>
+      </button>
+      <button onclick="switchTab('armory')" data-tab="armory" class="mob-tab flex flex-col items-center py-1 text-[10px] gap-0.5">
+        <span class="text-base leading-none">🛡️</span><span>風控</span>
+      </button>
+      <button onclick="switchTab('journal')" data-tab="journal" class="mob-tab flex flex-col items-center py-1 text-[10px] gap-0.5">
+        <span class="text-base leading-none">📊</span><span>覆盤</span>
+      </button>
+      <button onclick="switchTab('dokkodo')" data-tab="dokkodo" class="mob-tab flex flex-col items-center py-1 text-[10px] gap-0.5">
+        <span class="text-base leading-none">🕯️</span><span>獨行道</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ================= CUSTOM MODAL: CONFIRM RESET / CLEAR (NO NATIVE CONFIRM) ================= -->
+  <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm no-print">
+    <div class="zen-card rounded-2xl max-w-sm w-full p-6 space-y-4 border border-crimson-500/40">
+      <h3 id="confirmModalTitle" class="font-serif font-bold text-lg text-white">確認重置？</h3>
+      <p id="confirmModalDesc" class="text-xs sm:text-sm text-gray-300 leading-relaxed"></p>
+      <div class="grid grid-cols-2 gap-2.5 pt-2">
+        <button onclick="closeConfirmModal()" class="py-2.5 rounded-xl bg-ink-800 hover:bg-ink-700 text-gray-300 text-xs font-medium">取消</button>
+        <button id="confirmModalActionBtn" class="py-2.5 rounded-xl bg-crimson-500 hover:bg-crimson-400 text-white text-xs font-bold">確認執行</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= CUSTOM MODAL: PWA HOME SCREEN INSTALL GUIDE ================= -->
+  <div id="pwaModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm no-print">
+    <div class="zen-card rounded-2xl max-w-md w-full p-6 space-y-4 border border-gold-500/40">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <img id="pwaPreviewImg" alt="App Icon Preview" class="w-12 h-12 rounded-xl border border-gold-500/40 shadow-lg" />
+          <div>
+            <h3 class="font-serif font-bold text-base text-white">安裝「五輪交易道場 Pro」</h3>
+            <p class="text-[11px] text-gray-400">主畫面御用家紋圖示・全螢幕無網址列沉浸模式</p>
+          </div>
+        </div>
+        <button onclick="closePwaModal()" class="text-gray-400 hover:text-white px-2 py-1 text-sm">✕</button>
+      </div>
+
+      <button id="nativeInstallTriggerBtn" onclick="runNativeInstallPrompt()" class="hidden w-full py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-ink-950 font-bold text-xs transition">
+        ✨ 一鍵立即安裝至裝置主畫面
+      </button>
+
+      <div class="space-y-2.5 text-xs text-gray-300">
+        <div class="p-3.5 rounded-xl bg-ink-950 border border-ink-800 space-y-1">
+          <div class="font-bold text-gold-300">📱 iPhone / iPad (Safari)</div>
+          <p class="leading-relaxed">點擊底部「<strong>分享 (Share)</strong>」按鈕 → 向下滑揀選「<strong>加入主畫面 (Add to Home Screen)</strong>」，主畫面就會顯示全新「二天雙刀・步步高陞 K 線」金紋圖示。</p>
+        </div>
+        <div class="p-3.5 rounded-xl bg-ink-950 border border-ink-800 space-y-1">
+          <div class="font-bold text-sky-300">💻 Desktop Chrome / Edge / Android</div>
+          <p class="leading-relaxed">點擊瀏覽器網址列右側「<strong>安裝圖示</strong>」或右上角選單「<strong>安裝應用程式</strong>」，即可獨立視窗擺喺 TradingView 旁邊。</p>
+        </div>
+      </div>
+
+      <button onclick="closePwaModal()" class="w-full py-2.5 rounded-xl bg-ink-800 hover:bg-ink-700 text-gray-200 text-xs font-medium">返回道場</button>
+    </div>
+  </div>
+
+  <!-- ================= APPLICATION JAVASCRIPT ================= -->
+  <script>
+    // =========================================================================
+    // 1. REUSABLE MULTI-LAYERED KAMON SVG GENERATOR (DISTINCT LAYER CLASSES)
+    //    Layers: .logo-enso | .logo-candles | .logo-swords | .logo-sheen
+    // =========================================================================
+    function buildKamonSVG(uid = 'main', includeRoundedBg = false) {
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" class="w-full h-full select-none" fill="none">
+        <defs>
+          <radialGradient id="bgRad_${uid}" cx="50%" cy="45%" r="65%">
+            <stop offset="0%" stop-color="#141824"/>
+            <stop offset="100%" stop-color="#07080C"/>
+          </radialGradient>
+          <linearGradient id="goldMain_${uid}" x1="48" y1="40" x2="464" y2="472" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFF3C4"/>
+            <stop offset="30%" stop-color="#E6C25C"/>
+            <stop offset="56%" stop-color="#D4AF37"/>
+            <stop offset="80%" stop-color="#FCE7A2"/>
+            <stop offset="100%" stop-color="#8C6914"/>
+          </linearGradient>
+          <linearGradient id="bladeSteel_${uid}" x1="115" y1="385" x2="410" y2="78" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#B8891E"/>
+            <stop offset="42%" stop-color="#FFF8DE"/>
+            <stop offset="72%" stop-color="#E5C158"/>
+            <stop offset="100%" stop-color="#FFFFFF"/>
+          </linearGradient>
+          <linearGradient id="candleGold_${uid}" x1="0" y1="175" x2="0" y2="430" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFF4C7"/>
+            <stop offset="48%" stop-color="#D4AF37"/>
+            <stop offset="100%" stop-color="#78570E"/>
+          </linearGradient>
+          <linearGradient id="sheenGrad_${uid}" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+            <stop offset="45%" stop-color="#FFF7D6" stop-opacity="0.85"/>
+            <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0.95"/>
+            <stop offset="100%" stop-color="#D4AF37" stop-opacity="0"/>
+          </linearGradient>
+          <filter id="jadeGlow_${uid}" x="-35%" y="-35%" width="170%" height="170%">
+            <feGaussianBlur stdDeviation="13" result="blur"/>
+            <feMerge>
+              <feMergeNode in="blur"/>
+              <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+          </filter>
+          <clipPath id="emblemClip_${uid}">
+            <circle cx="256" cy="256" r="236"/>
+          </clipPath>
+        </defs>
+
+        ${includeRoundedBg ? `<rect width="512" height="512" rx="108" fill="url(#bgRad_${uid})"/>` : ''}
+
+        <!-- LAYER 1: .logo-enso (Calligraphic Brush Outer Enso + Fine Geometric Inner Ring) -->
+        <g class="logo-enso">
+          <circle cx="256" cy="256" r="196" stroke="#D4AF37" stroke-opacity="0.22" stroke-width="2.2"/>
+          <path class="enso-main-stroke"
+                d="M 386 104 C 310 42, 182 46, 106 124 C 34 198, 38 322, 112 398 C 186 472, 316 472, 394 394 C 452 336, 464 242, 428 166"
+                stroke="url(#goldMain_${uid})" stroke-width="27" stroke-linecap="round"/>
+          <path d="M 362 88 C 284 38, 170 54, 98 132 C 32 204, 46 334, 128 406 C 204 472, 332 460, 404 380 C 448 330, 456 256, 434 196"
+                stroke="#FFF3C4" stroke-opacity="0.48" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="275 30 135 22"/>
+          <path d="M 84 304 C 104 396, 196 456, 296 448 C 372 440, 432 384, 448 308"
+                stroke="url(#goldMain_${uid})" stroke-width="9.5" stroke-linecap="round" opacity="0.88"/>
+        </g>
+
+        <!-- LAYER 2: .logo-candles (4 Ascending Gold Candlesticks + Emerald Jade Glow) -->
+        <g class="logo-candles">
+          <ellipse cx="308" cy="316" rx="94" ry="70" fill="#10B981" fill-opacity="0.22" filter="url(#jadeGlow_${uid})"/>
+          <g class="candle-bar candle-1">
+            <line x1="228" y1="326" x2="228" y2="412" stroke="#F6DF96" stroke-width="6.5" stroke-linecap="round"/>
+            <rect x="212" y="350" width="32" height="56" rx="4" fill="url(#candleGold_${uid})" stroke="#FFF3C4" stroke-width="1.8"/>
+          </g>
+          <g class="candle-bar candle-2">
+            <line x1="274" y1="278" x2="274" y2="414" stroke="#34D399" stroke-width="8.5" opacity="0.55" filter="url(#jadeGlow_${uid})"/>
+            <line x1="274" y1="278" x2="274" y2="414" stroke="#F6DF96" stroke-width="6.5" stroke-linecap="round"/>
+            <rect x="258" y="306" width="32" height="100" rx="4" fill="url(#candleGold_${uid})" stroke="#6EE7B7" stroke-width="2"/>
+          </g>
+          <g class="candle-bar candle-3">
+            <line x1="320" y1="230" x2="320" y2="406" stroke="#34D399" stroke-width="9" opacity="0.62" filter="url(#jadeGlow_${uid})"/>
+            <line x1="320" y1="230" x2="320" y2="406" stroke="#F6DF96" stroke-width="6.5" stroke-linecap="round"/>
+            <rect x="304" y="262" width="32" height="136" rx="4" fill="url(#candleGold_${uid})" stroke="#FFF3C4" stroke-width="2"/>
+          </g>
+          <g class="candle-bar candle-4">
+            <line x1="366" y1="176" x2="366" y2="388" stroke="#34D399" stroke-width="10" opacity="0.7" filter="url(#jadeGlow_${uid})"/>
+            <line x1="366" y1="176" x2="366" y2="388" stroke="#FFF5CC" stroke-width="6.8" stroke-linecap="round"/>
+            <rect x="350" y="208" width="32" height="166" rx="4" fill="url(#candleGold_${uid})" stroke="#6EE7B7" stroke-width="2.3"/>
+          </g>
+        </g>
+
+        <!-- LAYER 3: .logo-swords (Parallel Upward Curved Wakizashi & Daito Katana, Oval Tsuba & Diamond Tsuka) -->
+        <g class="logo-swords">
+          <!-- Wakizashi (Companion Upper Short Blade) -->
+          <g class="sword-wakizashi">
+            <path d="M 174 268 Q 238 208 296 132 L 301 151 Q 246 223 187 280 Z" fill="url(#bladeSteel_${uid})" stroke="#FFF8DE" stroke-width="2"/>
+            <path d="M 180 272 Q 241 213 297 140" stroke="#9F7E1C" stroke-width="2.2" fill="none"/>
+            <!-- Oval Tsuba Guard -->
+            <ellipse cx="181" cy="275" rx="22" ry="7.5" transform="rotate(45 181 275)" fill="#18130A" stroke="url(#goldMain_${uid})" stroke-width="4.5"/>
+            <!-- Tsuka Hilt with Tsuka-maki Diamond Wrap -->
+            <path d="M 126 316 L 172 270 L 186 284 L 140 330 Z" fill="#161109" stroke="url(#goldMain_${uid})" stroke-width="4.2"/>
+            <polygon points="140,316 147,309 154,316 147,323" fill="#F6DF96"/>
+            <polygon points="153,303 160,296 167,303 160,310" fill="#F6DF96"/>
+            <polygon points="166,290 173,283 180,290 173,297" fill="#F6DF96"/>
+          </g>
+
+          <!-- Daito Katana (Main Long Curved Blade) -->
+          <g class="sword-katana">
+            <path d="M 190 328 Q 300 222 400 84 L 406 110 Q 312 244 205 343 Z" fill="url(#bladeSteel_${uid})" stroke="#FFFFFF" stroke-width="2.2"/>
+            <path d="M 198 334 Q 305 230 401 95" stroke="#8C6914" stroke-width="2.8" fill="none"/>
+            <!-- Oval Tsuba Guard -->
+            <ellipse cx="198" cy="336" rx="27" ry="9" transform="rotate(45 198 336)" fill="#18130A" stroke="url(#goldMain_${uid})" stroke-width="5.2"/>
+            <!-- Tsuka Hilt with Tsuka-maki Diamond Wrap -->
+            <path d="M 112 404 L 188 328 L 206 346 L 130 422 Z" fill="#141008" stroke="url(#goldMain_${uid})" stroke-width="5"/>
+            <polygon points="128,402 136,394 144,402 136,410" fill="#FFF3C4"/>
+            <polygon points="143,387 151,379 159,387 151,395" fill="#FFF3C4"/>
+            <polygon points="158,372 166,364 174,372 166,380" fill="#FFF3C4"/>
+            <polygon points="173,357 181,349 189,357 181,365" fill="#FFF3C4"/>
+            <circle cx="119" cy="415" r="8.5" fill="url(#goldMain_${uid})"/>
+          </g>
+        </g>
+
+        <!-- LAYER 4: .logo-sheen (Diagonal Metallic Light Sweep Clipped to Emblem) -->
+        <g clip-path="url(#emblemClip_${uid})" pointer-events="none">
+          <g class="logo-sheen" style="opacity:0">
+            <rect x="-120" y="-80" width="135" height="720" transform="rotate(28 256 256)" fill="url(#sheenGrad_${uid})"/>
+          </g>
+        </g>
+      </svg>`;
+    }
+
+    const KAMON_ICON_SVG = buildKamonSVG('pwa', true);
+
+    // =========================================================================
+    // 1B. 4 RANDOMIZED 2.5-SECOND SPLASH SCRIPTS ENGINE + SYNTHESIZED AUDIO
+    // =========================================================================
+    let splashTimers = [];
+    let lastSplashScriptIdx = -1;
+    let isSplashPlaying = false;
+
+    const SPLASH_SCRIPTS_META = [
+      { id: 0, badge: '劍意壹・拔刀斬破・金環聚氣', sub: '二天一流・一刀破局' },
+      { id: 1, badge: '劍意貳・止水入定・金箔浮雕', sub: '「心如止水 ・ 待之先」' },
+      { id: 2, badge: '劍意參・古卷推門・道場開陣', sub: '二天一流・實戰風控系統' },
+      { id: 3, badge: '劍意肆・流動性覺醒・K線鑄劍', sub: '' }
+    ];
+
+    function clearSplashTimers() {
+      splashTimers.forEach(t => clearTimeout(t));
+      splashTimers = [];
+    }
+
+    function playSplashSound(scriptIdx) {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        if (ctx.state === 'suspended') {
+          ctx.resume().catch(() => {});
+        }
+        const now = ctx.currentTime;
+
+        if (scriptIdx === 0) {
+          // Crisp Metallic Katana Shing Resonance
+          const osc = ctx.createOscillator();
+          const oscHi = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(620, now + 0.65);
+          osc.frequency.exponentialRampToValueAtTime(1480, now + 0.85);
+          oscHi.type = 'sine';
+          oscHi.frequency.setValueAtTime(2480, now + 0.68);
+          oscHi.frequency.exponentialRampToValueAtTime(1920, now + 1.8);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.setValueAtTime(0.16, now + 0.68);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.1);
+          osc.connect(gain);
+          oscHi.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + 0.65);
+          oscHi.start(now + 0.68);
+          osc.stop(now + 2.1);
+          oscHi.stop(now + 2.1);
+        } else if (scriptIdx === 1) {
+          // 528Hz Pure Zen Singing Bowl
+          playZenBell();
+        } else if (scriptIdx === 2) {
+          // Low Taiko Drum Thud + Temple Harmonic
+          const sub = ctx.createOscillator();
+          const subGain = ctx.createGain();
+          sub.type = 'sine';
+          sub.frequency.setValueAtTime(128, now + 0.1);
+          sub.frequency.exponentialRampToValueAtTime(42, now + 0.95);
+          subGain.gain.setValueAtTime(0.26, now + 0.1);
+          subGain.gain.exponentialRampToValueAtTime(0.0001, now + 1.1);
+          sub.connect(subGain);
+          subGain.connect(ctx.destination);
+          sub.start(now + 0.1);
+          sub.stop(now + 1.15);
+        } else {
+          // Dual Harmonic Pulse Lock Chime
+          const o1 = ctx.createOscillator();
+          const o2 = ctx.createOscillator();
+          const g = ctx.createGain();
+          o1.type = 'sine';
+          o2.type = 'sine';
+          o1.frequency.setValueAtTime(440, now + 0.82);
+          o2.frequency.setValueAtTime(660, now + 0.85);
+          g.gain.setValueAtTime(0.15, now + 0.82);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + 2.15);
+          o1.connect(g);
+          o2.connect(g);
+          g.connect(ctx.destination);
+          o1.start(now + 0.82);
+          o2.start(now + 0.85);
+          o1.stop(now + 2.2);
+          o2.stop(now + 2.2);
+        }
+      } catch (e) {}
+    }
+
+    function pickRandomSplashIndex() {
+      const pool = [0, 1, 2, 3].filter(i => i !== lastSplashScriptIdx);
+      const chosen = pool[Math.floor(Math.random() * pool.length)];
+      lastSplashScriptIdx = chosen;
+      return chosen;
+    }
+
+    function skipSplashImmediate() {
+      if (!isSplashPlaying) return;
+      clearSplashTimers();
+      isSplashPlaying = false;
+      const overlay = document.getElementById('splashOverlay');
+      overlay.style.transition = 'opacity 120ms ease-out';
+      overlay.style.opacity = '0';
+      setTimeout(() => {
+        overlay.classList.add('splash-hidden');
+        overlay.style.opacity = '';
+        overlay.style.transition = '';
+        document.getElementById('splashStage').innerHTML = '';
+      }, 120);
+    }
+
+    function playRandomSplash(userTriggered = false) {
+      clearSplashTimers();
+      isSplashPlaying = true;
+
+      const scriptIdx = pickRandomSplashIndex();
+      const meta = SPLASH_SCRIPTS_META[scriptIdx];
+      const overlay = document.getElementById('splashOverlay');
+      const stage = document.getElementById('splashStage');
+      const badgeEl = document.getElementById('splashScriptBadge');
+      const progBar = document.getElementById('splashProgressBar');
+
+      badgeEl.textContent = meta.badge;
+
+      // Reset bottom 2.5s progress bar animation cleanly
+      progBar.classList.remove('splash-progress-fill');
+      void progBar.offsetWidth;
+      progBar.classList.add('splash-progress-fill');
+
+      overlay.style.opacity = '1';
+      overlay.style.transition = '';
+      overlay.classList.remove('splash-hidden');
+
+      if (userTriggered) {
+        playSplashSound(scriptIdx);
+      }
+
+      if (scriptIdx === 0) {
+        renderSplashScript1(stage);
+      } else if (scriptIdx === 1) {
+        renderSplashScript2(stage);
+      } else if (scriptIdx === 2) {
+        renderSplashScript3(stage);
+      } else {
+        renderSplashScript4(stage);
+      }
+
+      // Complete & unmount cleanly at 2500ms
+      splashTimers.push(setTimeout(() => {
+        isSplashPlaying = false;
+        overlay.classList.add('splash-hidden');
+        stage.innerHTML = '';
+      }, 2500));
+    }
+
+    // --- SCRIPT 1: 「拔刀斬破・金環聚氣」 (0.0-0.7 Enso -> 0.7-1.4 Slash Swords -> 1.4-2.0 Candles+Title -> 2.0-2.5 Diagonal Split) ---
+    function renderSplashScript1(stage) {
+      stage.innerHTML = `
+        <div id="s1Wrap" class="relative w-full h-full flex items-center justify-center">
+          <div class="s1-panel-tl absolute inset-0 bg-[#07080C]"></div>
+          <div class="s1-panel-br absolute inset-0 bg-[#07080C]"></div>
+
+          <div id="s1SlashStreak" class="s1-slash-beam z-20"></div>
+
+          <div id="s1Content" class="relative z-10 flex flex-col items-center justify-center px-4 transition-opacity duration-300">
+            <div id="s1LogoBox" class="w-[280px] h-[280px] sm:w-[330px] sm:h-[330px] s1-enso-anim">
+              ${buildKamonSVG('s1', false)}
+            </div>
+            <div id="s1TitleBlock" class="text-center mt-3 opacity-0 translate-y-3 transition-all duration-400">
+              <h2 class="font-serif font-black text-2xl sm:text-4xl tracking-widest gold-gradient-text">五輪書・交易道場</h2>
+              <p class="text-xs sm:text-sm font-mono text-jade-400 mt-1 tracking-widest">NITEN ICHI-RYU EXECUTION SYSTEM</p>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const box = document.getElementById('s1LogoBox');
+      const swords = box.querySelector('.logo-swords');
+      const candles = box.querySelectorAll('.candle-bar');
+      const sheen = box.querySelector('.logo-sheen');
+
+      swords.classList.add('s1-swords-hidden');
+      candles.forEach(c => c.classList.add('s1-candle-item'));
+
+      // 0.70s: Diagonal Slash Streaks & Dual Curved Blades Materialize
+      splashTimers.push(setTimeout(() => {
+        const beam = document.getElementById('s1SlashStreak');
+        if (beam) beam.classList.add('s1-slash-fire');
+        swords.classList.remove('s1-swords-hidden');
+        swords.classList.add('s1-swords-reveal');
+        if (sheen) sheen.classList.add('s2-sheen-sweep');
+      }, 700));
+
+      // 1.40s: 4 Ascending Candlesticks Stagger Pop + Title Fades Up
+      splashTimers.push(setTimeout(() => {
+        candles.forEach((c, idx) => {
+          splashTimers.push(setTimeout(() => {
+            c.classList.remove('s1-candle-item');
+            c.classList.add('s1-candle-pop');
+          }, idx * 95));
+        });
+        const t = document.getElementById('s1TitleBlock');
+        if (t) t.classList.remove('opacity-0', 'translate-y-3');
+      }, 1400));
+
+      // 2.00s: Final Katana Diagonal Cut Splits Backdrop Halves Apart
+      splashTimers.push(setTimeout(() => {
+        const wrap = document.getElementById('s1Wrap');
+        const content = document.getElementById('s1Content');
+        const beam = document.getElementById('s1SlashStreak');
+        if (beam) {
+          beam.classList.remove('s1-slash-fire');
+          void beam.offsetWidth;
+          beam.classList.add('s1-slash-fire');
+        }
+        if (content) content.style.opacity = '0';
+        if (wrap) wrap.classList.add('s1-split-active');
+      }, 2000));
+    }
+
+    // --- SCRIPT 2: 「止水入定・金箔浮雕」 (0.0-0.8 Blur Emerge -> 0.8-1.8 45deg 24K Foil Sweep -> 1.8-2.5 Velvet Dissolve) ---
+    function renderSplashScript2(stage) {
+      stage.innerHTML = `
+        <div id="s2Wrap" class="relative w-full h-full bg-[#07080C] flex flex-col items-center justify-center px-4"
+             style="background-image: radial-gradient(circle at 50% 45%, rgba(212,175,55,0.14) 0%, transparent 52%);">
+          <div id="s2Emblem" class="w-[295px] h-[295px] sm:w-[340px] sm:h-[340px] s2-emblem-init drop-shadow-[0_20px_45px_rgba(0,0,0,0.9)]">
+            ${buildKamonSVG('s2', false)}
+          </div>
+          <div id="s2Sub" class="mt-4 text-center opacity-0 transition-all duration-700">
+            <div class="font-serif font-bold text-xl sm:text-2xl tracking-[0.28em] gold-gradient-text">「心如止水 ・ 待之先」</div>
+            <div class="text-[11px] font-mono text-gray-400 tracking-widest mt-1.5 uppercase">Gorin no Sho · Private Trading Sanctuary</div>
+          </div>
+        </div>
+      `;
+
+      // 0.80s: 45-Degree 24K Gold Foil Spotlight Sweep + Subtitle Glow
+      splashTimers.push(setTimeout(() => {
+        const emb = document.getElementById('s2Emblem');
+        const sub = document.getElementById('s2Sub');
+        if (emb) {
+          const sheen = emb.querySelector('.logo-sheen');
+          if (sheen) sheen.classList.add('s2-sheen-sweep');
+        }
+        if (sub) sub.classList.remove('opacity-0');
+      }, 800));
+
+      // 1.82s: Smooth Scale Up & Velvet Dissolve
+      splashTimers.push(setTimeout(() => {
+        const wrap = document.getElementById('s2Wrap');
+        if (wrap) wrap.classList.add('s2-velvet-exit');
+      }, 1820));
+    }
+
+    // --- SCRIPT 3: 「古卷推門・道場開陣」 (Shoji Lattice Doors + 300px Center Crest Lock -> 1.85s Doors Slide Open) ---
+    function renderSplashScript3(stage) {
+      stage.innerHTML = `
+        <div id="s3Wrap" class="relative w-full h-full overflow-hidden flex items-center justify-center">
+          <!-- Left Shoji Lattice Door -->
+          <div class="s3-door-left absolute inset-y-0 left-0 w-1/2 shoji-grid-bg border-r-2 border-gold-500/45 shadow-2xl flex items-center justify-end">
+            <div class="w-3 h-40 bg-ink-900 border border-gold-500/40 rounded-l-md mr-1.5"></div>
+          </div>
+
+          <!-- Right Shoji Lattice Door -->
+          <div class="s3-door-right absolute inset-y-0 right-0 w-1/2 shoji-grid-bg border-l-2 border-gold-500/45 shadow-2xl flex items-center justify-start">
+            <div class="w-3 h-40 bg-ink-900 border border-gold-500/40 rounded-r-md ml-1.5"></div>
+          </div>
+
+          <!-- Vertical Center Seam Golden Energy Line -->
+          <div id="s3SeamLine" class="absolute inset-y-0 left-1/2 -translate-x-1/2 w-1 bg-gold-300 opacity-0 pointer-events-none z-10"></div>
+
+          <!-- Giant Center Crest Locking Across Seam -->
+          <div id="s3CenterCrest" class="relative z-20 flex flex-col items-center transition-all duration-400">
+            <div class="w-[280px] h-[280px] sm:w-[310px] sm:h-[310px] rounded-full bg-ink-950/90 p-2 border border-gold-500/45 shadow-[0_0_60px_rgba(212,175,55,0.28)] s3-crest-lock">
+              ${buildKamonSVG('s3', false)}
+            </div>
+            <div id="s3SealTag" class="mt-4 px-4 py-1.5 rounded-lg bg-crimson-900/90 border border-gold-400/60 text-gold-200 font-serif font-bold text-sm sm:text-base tracking-[0.22em] shadow-xl opacity-0 transition-opacity duration-400">
+              二天一流・實戰風控系統
+            </div>
+          </div>
+        </div>
+      `;
+
+      // 0.65s: Crimson-Gold Seal Stamp Lights Up
+      splashTimers.push(setTimeout(() => {
+        const seal = document.getElementById('s3SealTag');
+        if (seal) seal.classList.remove('opacity-0');
+      }, 650));
+
+      // 1.20s: Golden Aura Pulses Along Center Door Seam
+      splashTimers.push(setTimeout(() => {
+        const seam = document.getElementById('s3SeamLine');
+        if (seam) seam.classList.add('s3-seam-glow');
+      }, 1200));
+
+      // 1.85s: Crest Fades & Left/Right Shoji Gates Slide Physically Open (-103% / +103%)
+      splashTimers.push(setTimeout(() => {
+        const wrap = document.getElementById('s3Wrap');
+        const crest = document.getElementById('s3CenterCrest');
+        if (crest) {
+          crest.style.transform = 'scale(0.92)';
+          crest.style.opacity = '0';
+        }
+        if (wrap) wrap.classList.add('s3-doors-open');
+      }, 1850));
+    }
+
+    // --- SCRIPT 4: 「流動性覺醒・K線鑄劍」 (0.0-0.85 Grid & Candles Pulse -> 0.85-1.75 Swords & Enso Lock + Dokkodo -> 1.75-2.5 Zoom-Through) ---
+    function renderSplashScript4(stage) {
+      const randomPrecept = DOKKODO_21[Math.floor(Math.random() * DOKKODO_21.length)];
+      stage.innerHTML = `
+        <div id="s4Wrap" class="relative w-full h-full bg-[#07080C] flex flex-col items-center justify-center px-4 overflow-hidden"
+             style="background-image: linear-gradient(rgba(16,185,129,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(212,175,55,0.05) 1px, transparent 1px); background-size: 36px 36px;">
+
+          <!-- Horizontal Market Liquidity Pulse SVG Wave -->
+          <svg viewBox="0 0 800 160" class="absolute w-full max-w-4xl opacity-35 pointer-events-none">
+            <path class="s4-pulse-line" d="M 0 90 L 180 90 L 220 55 L 255 125 L 295 30 L 335 115 L 380 72 L 430 90 L 520 90 L 560 40 L 600 110 L 650 22 L 800 22"
+                  fill="none" stroke="#D4AF37" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+
+          <div id="s4LogoBox" class="relative z-10 w-[285px] h-[285px] sm:w-[330px] sm:h-[330px]">
+            ${buildKamonSVG('s4', false)}
+          </div>
+
+          <div id="s4PreceptBox" class="relative z-10 mt-3 text-center max-w-md opacity-0 translate-y-2 transition-all duration-400">
+            <span class="text-[11px] font-mono text-jade-400 uppercase tracking-widest">《獨行道》${randomPrecept.n}</span>
+            <p class="font-serif font-bold text-lg sm:text-xl text-white mt-0.5">「${randomPrecept.orig}」</p>
+          </div>
+        </div>
+      `;
+
+      const box = document.getElementById('s4LogoBox');
+      const enso = box.querySelector('.logo-enso');
+      const swords = box.querySelector('.logo-swords');
+      const candles = box.querySelector('.logo-candles');
+
+      enso.style.opacity = '0';
+      swords.style.opacity = '0';
+      candles.classList.add('s4-candles-live');
+
+      // 0.85s: Dual Blades Thrust Diagonally & Enso Locks Around Candlesticks + Dokkodo Precept Appears
+      splashTimers.push(setTimeout(() => {
+        swords.classList.add('s4-sword-drop');
+        enso.classList.add('s4-enso-lock');
+        const pBox = document.getElementById('s4PreceptBox');
+        if (pBox) pBox.classList.remove('opacity-0', 'translate-y-2');
+      }, 850));
+
+      // 1.78s: Camera Zoom-Through Straight into Command Center
+      splashTimers.push(setTimeout(() => {
+        const wrap = document.getElementById('s4Wrap');
+        if (wrap) wrap.classList.add('s4-zoom-through');
+      }, 1780));
+    }
+
+    // =========================================================================
+    // 2. CORE DOCTRINE DATA (SCROLLS, 13-ITEM CHECKLIST, DOKKODO 21, QUOTES)
+    // =========================================================================
+    const SCROLLS_DATA = [
+      {
+        id: 'earth',
+        badge: '地之卷・基建與鐵律',
+        color: 'text-amber-300 border-amber-500/35 bg-amber-500/10',
+        title: '木匠起屋法則：多週期框架與硬性風控底盤',
+        orig: '武藏以木匠建屋喻兵法：先明全局結構、選良木為柱、磨利雙刀。唔死守單一長刀，而係長短刀協同實用。',
+        trading: '開盤前先用 D1/H4（長刀）劃定市場結構及前日高低位 PDH/PDL，再用 M15/M5（短刀）捉精準切入。鎖死每日最大虧損上限與 Prop Firm 退守階梯，未計好 SL 絕不入市。',
+        goldVsIndex: '黃金波幅極大，必須按止蝕點數反推手數；納指期貨（NQ/MNQ）點值高，B 級逆勢局必須強制減半合約數。'
+      },
+      {
+        id: 'water',
+        badge: '水之卷・心態與觀見',
+        color: 'text-sky-300 border-sky-500/35 bg-sky-500/10',
+        title: '心如止水，形如流水：「觀之目」看穿流動性',
+        orig: '內心平靜無波，招式隨方就圓。武藏強調「觀之目強，見之目弱」，用全局視野取代狹隘注視。',
+        trading: '戒除死盯 M1 跳動同浮動盈虧（見），退後一步審視等高等低 EQH/EQL 同亞盤高低位止蝕池（觀）。一旦關鍵結構跌穿，入場理由消失即刻離場，唔死牛一邊頸。',
+        goldVsIndex: '開盤前配合身心自檢（Bio-Check）與 4-4-4-4 圓相呼吸；睡眠不足或心煩時自動轉守勢減半注。'
+      },
+      {
+        id: 'fire',
+        badge: '火之卷・節奏與斬倉',
+        color: 'text-crimson-300 border-crimson-500/35 bg-crimson-500/10',
+        title: '待之先與踏破火苗：捉假突破掃盤、危機秒斬',
+        orig: '戰場如烈火，重在掌握「拍子（節奏）」與三種先機（懸之先、待之先、體體之先），並在敵方火苗初起時一腳踏熄。',
+        trading: '專注「待之先」——耐心等價格刺穿關鍵位掃清散戶止蝕（Liquidity Sweep）並出現 M5 位移反轉（MSS）先一劍封喉。入場後動能滯漲即小賠離場（踏破火苗），連輸兩單強制封刀 30 分鐘（枕頭壓制）。',
+        goldVsIndex: '黃金最愛喺倫敦同美盤初段插針掃盤；NQ 則常喺 9:30 EST 玩 Judas Swing 雙向洗盤。'
+      },
+      {
+        id: 'wind',
+        badge: '風之卷・對手盤博弈',
+        color: 'text-jade-300 border-jade-500/35 bg-jade-500/10',
+        title: '知己知彼：利用「教科書散戶止蝕位」做燃料',
+        orig: '「風」即其他流派嘅套路與盲點。武藏剖析各派過於迷信花巧步法或固定套路，強調看破對手局限方能制勝。',
+        trading: '金融市場係零和博弈。傳統教科書嘅趨勢線第三次觸碰、完美雙底往往係機構獵殺目標。入場前必問：「散戶止蝕擺緊喺邊？」同時避開午間死水期、CME 交割闊點差與新聞賭大細。',
+        goldVsIndex: '香港時間清晨 05:00–06:00（冬令 06:00–07:00）黃金點差暴闊，嚴禁臨收市開新倉。'
+      },
+      {
+        id: 'void',
+        badge: '空之卷・機率與無心',
+        color: 'text-purple-300 border-purple-500/35 bg-purple-500/10',
+        title: '萬法歸空：重執行輕結果，徹底擺脫盈虧執念',
+        orig: '當千錘百鍊將兵法融於骨血，便能忘卻招式束縛，進入無迷無懼、自然反應嘅「空」之境界。',
+        trading: '每一單只係一百次統計樣本之一。用「四象限計分卡」評價自己——跟足規則止蝕係「好輸（加分）」，違規扛單贏錢係「毒藥（扣重分）」。收盤寫完覆盤即刻熄機，回歸真實生活。',
+        goldVsIndex: '長期穩定出金靠嘅唔係神級預測，而係杜絕「破戒大輸」後自然浮現嘅正期望值曲線。'
+      }
+    ];
+
+    const CHECKLIST_ITEMS = [
+      { id: '1', cat: '地之卷 (Pre-Market)', label: '鎖定每日最大虧損硬上限 (Daily Max Drawdown)', sub: '確認今日總風控底線與 Prop 護城河緩衝，觸及即強制熄 MT5 / TradingView' },
+      { id: '2', cat: '地之卷 (Pre-Market)', label: '標記重大數據與歐美開盤 KillZone 時間窗口', sub: '檢查紅色新聞（CPI、NFP、FOMC、美債拍賣）及確認目前夏令/冬令開盤鐘數' },
+      { id: '3', cat: '地之卷 (Pre-Market)', label: '長短刀校準：D1/H4 定結構偏見，M15/M5 搵切入', sub: '畫出前日高低位（PDH/PDL）與關鍵供需區，唔喺結構中間位亂開倉' },
+      { id: '4', cat: '水之卷 (Market Prep)', label: '執行「觀之目」：標出流動性止蝕池位置', sub: '標記亞洲盤高低點（Asian Range）、等高等低（EQH/EQL），唔俾 M1 跳動噪音誤導' },
+      { id: '5', cat: '水之卷 (Market Prep)', label: '完成身心自檢並配對注碼 (A+ vs B Setup)', sub: '順勢清晰結構用標準注碼；震盪市、逆勢單或身心分 <60% 主動減半注' },
+      { id: '6', cat: '水之卷 (Market Prep)', label: '清空上一個交易日嘅盈虧與踏空執念', sub: '確認無「想追數」或「連贏飄飄然」心態，必要時先做 1 分鐘圓相止水調息' },
+      { id: '7', cat: '火之卷 (Live Execution)', label: '堅守「待之先」：等獵殺流動性 (Sweep) 後先出手', sub: '黃金與 NQ 極多假突破，耐心等掃穿高低位並出現 M5 位移反轉（MSS）先落單' },
+      { id: '8', cat: '火之卷 (Live Execution)', label: '落單前核實 R:R ≥ 1:2 並同步掛妥硬止蝕 (Hard SL)', sub: '盈虧比不足 1:2 棄單；落單一刻必須連同 SL 入機，嚴禁拉闊止蝕位' },
+      { id: '9', cat: '火之卷 (Live Execution)', label: '踏破火苗：動能不符預期即果斷減倉或微蝕離場', sub: '關鍵時段遲遲唔走勢或連收反向長影線，主動 Scratch 離場，唔將短線單死扛過夜' },
+      { id: '10', cat: '火之卷 (Live Execution)', label: '枕頭壓制：連輸兩單即啟動 30 分鐘封刀計時', sub: '連續兩筆止蝕或出現衝動落單，即刻離開畫面冷靜，截斷 Revenge Trading' },
+      { id: '11', cat: '風之卷 (Trap Filter)', label: '反向審視對手盤：避開教科書式散戶陷阱', sub: '落單前自問：「散戶止蝕擺緊喺邊？」確保自己喺掃完止蝕後入場而非做燃料' },
+      { id: '12', cat: '風之卷 (Trap Filter)', label: '過濾垃圾死水期與 Rollover 闊點差時段', sub: '避開美盤午間死水期、CME 交割休市前後及重大數據前 5 分鐘賭大細' },
+      { id: '13', cat: '空之卷 (Post-Market)', label: '完成四象限執行力覆盤並徹底抽離盤面', sub: '記錄今日每單屬 Good/Bad Win/Loss（計紀律分而非金額），熄機回歸生活' }
+    ];
+
+    const DOKKODO_21 = [
+      { n: '第一戒', orig: '不逆世道人心（不違背客觀規律）', trade: '順應市場客觀結構與流動性流向，唔同央行宏觀趨勢及大週期單邊市硬碰硬摸頂抄底。' },
+      { n: '第二戒', orig: '不求一時之快（戒除多巴胺成癮）', trade: '嚴禁喺無 Setup 嘅垃圾時間因為手痕、悶、想搵刺激而胡亂 Scalping 刷單。' },
+      { n: '第三戒', orig: '萬事不依賴僥倖之念', trade: '落單後絕不祈禱「希望個市彈返俾我走」，無設硬止蝕或靠扛單回本屬於賭徒行為。' },
+      { n: '第四戒', orig: '輕吾身而重萬法', trade: '放下「我要證明自己睇啱」嘅面子與自尊，無條件服從風控鐵律與價格行為訊號。' },
+      { n: '第五戒', orig: '一生不為貪慾所迷', trade: '到達目標流動性池（TP）果斷分批收割或推保本，唔因為貪心妄想食盡魚頭魚尾而由贏變輸。' },
+      { n: '第六戒', orig: '對自己所作之事不生悔恨', trade: '止蝕咗或者踏空大行情（Miss trade）即刻翻篇！後悔只會觸發下一單高位 FOMO 追入。' },
+      { n: '第七戒', orig: '絕不嫉妒他人之善惡盈虧', trade: '唔好睇社交媒體人哋曬大賺單就心急加大槓桿，專注守好自己帳戶嘅回撤護城河。' },
+      { n: '第八戒', orig: '不為任何離別而悲傷', trade: '倉位打止蝕離場就好似做生意交鋪租一樣自然，唔好為咗一筆止蝕單鬱悶成晚。' },
+      { n: '第九戒', orig: '對己對人不懷怨恨責怪之心', trade: '輸錢唔好賴莊家獵殺、賴新聞插針；將市場波動視為中立環境，只檢討自己嘅入場時機。' },
+      { n: '第十戒', orig: '不沉溺於戀慕執著之道', trade: '千祈唔好同任何一張倉位或單一品種談戀愛，結構破壞即刻斬纜，絕不死扛過夜。' },
+      { n: '第十一戒', orig: '萬事不設主觀好惡偏見', trade: '唔做死多頭亦唔做死空頭；市場畀做多訊號就揸，畀反轉做空訊號就沽，心如流水。' },
+      { n: '第十二戒', orig: '對居處環境不求奢華安逸', trade: '保持簡潔純粹嘅圖表（Clean Chart），唔堆砌十幾個滯後指標令自己陷入分析癱瘓。' },
+      { n: '第十三戒', orig: '不貪圖美味暴食（節制慾望）', trade: '一日捉到一至兩鋪高質素 A+ 行情已經足夠，贏夠目標就收工，唔好過度交易嘔突利潤。' },
+      { n: '第十四戒', orig: '不持有無用之陳舊器物', trade: '定期清理失效嘅畫線、過時嘅舊區間同埋已經證實長期負期望值嘅壞習慣。' },
+      { n: '第十五戒', orig: '不迷信盲從無根據之忌諱', trade: '唔信小道消息、喊單群或「感覺跌夠應該會彈」嘅直覺迷信，一切以 K 線收線確認為準。' },
+      { n: '第十六戒', orig: '除兵具之外，不溺愛其他器物', trade: '精通一至兩個主力品種（如 XAUUSD + NQ）同三套核心殺著，勝過同時亂炒廿隻唔熟嘅品種。' },
+      { n: '第十七戒', orig: '為道雖死不懼（果斷執行無懼止蝕）', trade: '當 A+ 掃盤反轉訊號出現、R:R 合規時，果斷扣扳機落單，唔因為上一單輸錢而手軟唔敢入。' },
+      { n: '第十八戒', orig: '老境亦不貪求財物田宅之執', trade: '將焦點放喺「長線穩定執行系統」而非「今個月一定要翻倍出金」，急財必招大損。' },
+      { n: '第十九戒', orig: '敬佛神而不依賴佛神', trade: '尊重市場嘅不可預測性（黑天鵝），但永遠靠自己嘅硬止蝕同倉位計算自救，唔靠運氣。' },
+      { n: '第二十戒', orig: '身雖可棄，兵法名譽不可棄', trade: '寧願錯過行情或者小賠止蝕（棄身），都絕對唔可以打破每日最大虧損鐵律（守道）。' },
+      { n: '第二十一戒', orig: '二天一流之道，片刻不離於心', trade: '由開盤自檢、盤中呼吸到收盤四象限記錄，令風險管理內化成同呼吸一樣自然嘅本能。' }
+    ];
+
+    const MUSASHI_QUOTES = [
+      { q: '「觀之目強，見之目弱；以遠見近，以近見遠。」', note: '唔好死盯 M1 K 線同浮動 PnL 跳動（見），退後睇清高低位流動性池同大週期結構（觀）。' },
+      { q: '「心如止水，不為外物所動；形如流水，隨勢而變。」', note: '開盤前清空追數雜念；一旦關鍵結構位失守，即刻離場唔死扛。' },
+      { q: '「火勢初起之時最易踏破，待其燎原便無可挽回。」', note: '入場後價格行為滯漲唔對路，喺微蝕時果斷手動離場，絕唔俾小虧變成爆倉。' },
+      { q: '「千日之鍛以求練，萬日之鍛以求精。」', note: '頂尖盤感唔係估頂估底，而係將三套高勝率殺著重複執行一千次後嘅肌肉記憶。' }
+    ];
+
+    // =========================================================================
+    // 3. STATE MANAGEMENT & LOCALSTORAGE
+    // =========================================================================
+    const STORAGE_KEY = 'gorin_dojo_pro_v2_state';
+    let state = {
+      activeTab: 'dashboard',
+      dstPref: 'auto', // 'auto' | 'winter' | 'summer'
+      bio: { sleep: 4, focus: 4, calm: 4 },
+      checkedIds: [],
+      checklistCat: '全部',
+      dailyNote: '',
+      prop: { initSize: 100000, currEquity: 100000, dailyDD: 5, maxDD: 10 },
+      calc: { instrument: 'XAUUSD', grade: '1', baseRisk: 0.5, sl: 5, tp: 12 },
+      journal: [],
+      selectedQuadrant: 'Q1',
+      quoteIdx: 0
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = {
+            ...state,
+            ...parsed,
+            bio: { ...state.bio, ...(parsed.bio || {}) },
+            prop: { ...state.prop, ...(parsed.prop || {}) },
+            calc: { ...state.calc, ...(parsed.calc || {}) }
+          };
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+    }
+
+    // Safe Clipboard Helper (Fallback for iFrame restrictions)
+    function copyTextSafe(text, successMsg) {
+      if (navigator.clipboard && window.isSecureContext && !window.frameElement) {
+        navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackExecCopy(text, successMsg));
+      } else {
+        fallbackExecCopy(text, successMsg);
+      }
+    }
+
+    function fallbackExecCopy(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (e) {
+        showToast('複製完成');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // =========================================================================
+    // 4. TAB NAVIGATION
+    // =========================================================================
+    function switchTab(tabId) {
+      state.activeTab = tabId;
+      saveState();
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      const target = document.getElementById('tab-' + tabId);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        const active = btn.dataset.tab === tabId;
+        btn.className = `nav-tab px-4 py-2.5 text-sm font-medium border-b-2 transition flex items-center gap-2 whitespace-nowrap ${
+          active ? 'border-gold-500 text-gold-300 bg-gold-500/5' : 'border-transparent text-gray-400 hover:text-gray-200'
+        }`;
+      });
+
+      document.querySelectorAll('.mob-tab').forEach(btn => {
+        const active = btn.dataset.tab === tabId;
+        btn.className = `mob-tab flex flex-col items-center py-1 text-[10px] gap-0.5 transition ${
+          active ? 'text-gold-400 font-bold' : 'text-gray-400'
+        }`;
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // 5. HKT LIVE CLOCK + AUTO/MANUAL DST & KILLZONE RADAR
+    // =========================================================================
+    function isAutoSummerDST(dateObj) {
+      const m = dateObj.getUTCMonth(); // 0=Jan .. 11=Dec
+      if (m > 2 && m < 10) return true;
+      if (m < 2 || m > 10) return false;
+      const d = dateObj.getUTCDate();
+      return m === 2 ? d >= 10 : d <= 3;
+    }
+
+    function getEffectiveSummerDST() {
+      if (state.dstPref === 'summer') return true;
+      if (state.dstPref === 'winter') return false;
+      return isAutoSummerDST(new Date());
+    }
+
+    function toggleDSTMode() {
+      const curSummer = getEffectiveSummerDST();
+      state.dstPref = curSummer ? 'winter' : 'summer';
+      saveState();
+      updateClockAndRadar();
+      showToast(`已切換至 ${getEffectiveSummerDST() ? '歐美夏令時間 (EDT / BST)' : '歐美冬令標準時間 (EST / GMT)'}`);
+    }
+
+    function cycleDSTPreference() {
+      const order = ['auto', 'winter', 'summer'];
+      state.dstPref = order[(order.indexOf(state.dstPref) + 1) % order.length];
+      saveState();
+      updateClockAndRadar();
+      const map = { auto: '自動按月份偵測', winter: '手動鎖定冬令', summer: '手動鎖定夏令' };
+      showToast(`時制模式：${map[state.dstPref]}`);
+    }
+
+    function updateClockAndRadar() {
+      const now = new Date();
+      const utcMs = now.getTime() + now.getTimezoneOffset() * 60000;
+      const hkt = new Date(utcMs + 8 * 3600000);
+
+      const hh = String(hkt.getHours()).padStart(2, '0');
+      const mm = String(hkt.getMinutes()).padStart(2, '0');
+      const ss = String(hkt.getSeconds()).padStart(2, '0');
+      document.getElementById('hktClock').textContent = `${hh}:${mm}:${ss}`;
+
+      const isSummer = getEffectiveSummerDST();
+      document.getElementById('dstLabel').textContent = isSummer ? '夏令 EDT' : '冬令 EST';
+      document.getElementById('dstBadgeDot').className = `w-2 h-2 rounded-full ${isSummer ? 'bg-amber-400' : 'bg-sky-400'}`;
+      const prefLabels = { auto: '模式：自動偵測', winter: '模式：手動冬令', summer: '模式：手動夏令' };
+      document.getElementById('dstModeHint').textContent = prefLabels[state.dstPref];
+
+      const rolloverStr = isSummer ? '05:00–06:00 HKT' : '06:00–07:00 HKT';
+      document.getElementById('cmeRolloverTime').textContent = rolloverStr;
+
+      const mins = hkt.getHours() * 60 + hkt.getMinutes();
+      const day = hkt.getDay();
+
+      const londonOpen = isSummer ? 15 * 60 : 16 * 60;
+      const londonEnd = isSummer ? 18 * 60 : 19 * 60;
+      const nyMacro = isSummer ? 20 * 60 + 30 : 21 * 60 + 30;
+      const cmeStart = isSummer ? 5 * 60 : 6 * 60;
+      const cmeEnd = isSummer ? 6 * 60 : 7 * 60;
+
+      let tag = '', title = '', strat = '', spreadTxt = '點差正常', spreadCls = 'text-jade-400';
+
+      if ((day === 6 && mins >= cmeEnd) || (day === 0) || (day === 1 && mins < cmeEnd)) {
+        tag = '空之卷・週末休市';
+        title = '市場休市・覆盤與磨刀時段';
+        strat = '週末休市無流動性。適合用「四象限計分卡」檢視本週心魔盲點，標記下週 D1/H4 結構位，徹底放鬆身心。';
+        spreadTxt = '週末休市';
+        spreadCls = 'text-gray-400';
+      } else if (mins >= cmeStart - 25 && mins < cmeEnd + 15) {
+        tag = '風之卷・高危禁區';
+        title = '⚠️ CME 交割休市 & 黃金 Rollover 闊點差期';
+        strat = '銀行間流動性抽乾，XAUUSD 點差與隔夜息暴增，極易無故掃損。嚴禁開新倉或留超短線窄止蝕單！';
+        spreadTxt = '闊點差高危！';
+        spreadCls = 'text-crimson-400 font-bold animate-pulse';
+      } else if (mins >= 8 * 60 && mins < londonOpen) {
+        tag = '水之卷・觀之目蓄勢';
+        title = '亞洲盤區間累積 (Asian Range Building)';
+        strat = '波動較溫和，機構正在累積亞盤高低點止蝕池（BSL/SSL）。先畫好 Asian High/Low，耐心等倫敦開盤獵殺後先拔刀。';
+      } else if (mins >= londonOpen && mins < londonEnd) {
+        tag = '🔥 火之卷・黃金 KillZone';
+        title = '倫敦開盤流動性注入 (London Open KillZone)';
+        strat = 'XAUUSD 極常出現「殺著壹：刺穿亞盤高低點假突破」！切忌第一支大陽/大陰追入，等 Sweep + M5 位移反轉（MSS）先精準切入。';
+      } else if ((mins >= nyMacro && mins < 1440) || (!isSummer && mins < 30)) {
+        tag = '🔥 火之卷・美盤巔峰戰區';
+        title = '紐約數據與美股現貨開盤 (NY Open KillZone)';
+        strat = `注意 ${isSummer ? '20:30' : '21:30'} 宏觀數據及 ${isSummer ? '21:30' : '22:30'} 美股現貨開盤頭半小時「殺著貳：Judas Swing 雙向洗盤」，等方向確認後順勢出擊。`;
+        spreadTxt = '高波動注意滑點';
+        spreadCls = 'text-amber-300';
+      } else {
+        tag = '風之卷・過濾垃圾時間';
+        title = '歐美盤交接 / 美盤午間死水期';
+        strat = '機構算法單減少，容易陷入窄幅雙巴震盪。若今日已達標請果斷熄機休息，避免無謂手痕嘔突利潤。';
+      }
+
+      document.getElementById('sessionTag').textContent = tag;
+      document.getElementById('sessionTitle').textContent = title;
+      document.getElementById('sessionStrategy').textContent = strat;
+      const badge = document.getElementById('spreadWarningBadge');
+      badge.textContent = spreadTxt;
+      badge.className = `text-xs font-mono ${spreadCls}`;
+
+      const rows = [
+        { time: '08:00 – ' + (isSummer ? '15:00' : '16:00'), name: '亞洲盤 (標記 Asian H/L 止蝕池)', active: mins >= 480 && mins < londonOpen },
+        { time: isSummer ? '15:00 – 18:00' : '16:00 – 19:00', name: '倫敦 KillZone (XAU 掃盤反轉黃金期)', active: mins >= londonOpen && mins < londonEnd },
+        { time: isSummer ? '20:30 / 21:30' : '21:30 / 22:30', name: '紐約數據 & 現貨開盤 (NQ Judas Swing)', active: mins >= nyMacro || (!isSummer && mins < 30) },
+        { time: rolloverStr, name: 'CME 期貨交割休市 (闊點差嚴禁落單)', active: mins >= cmeStart - 25 && mins < cmeEnd + 15 }
+      ];
+      document.getElementById('sessionScheduleList').innerHTML = rows.map(r => `
+        <div class="flex items-center justify-between px-3 py-1.5 rounded-lg ${r.active ? 'bg-gold-500/15 border border-gold-500/40 text-gold-300 font-semibold' : 'bg-ink-900/60 text-gray-400'}">
+          <span>${r.time}</span>
+          <span class="font-sans text-[11px]">${r.name}</span>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 6. BIO-CHECK + COMBAT READINESS RING + DEFENSIVE BANNER
+    // =========================================================================
+    function getBioScore() {
+      const total = Number(state.bio.sleep) + Number(state.bio.focus) + Number(state.bio.calm);
+      return Math.round(((total - 3) / 12) * 100);
+    }
+
+    function updateBioCheck() {
+      state.bio.sleep = Number(document.getElementById('bioSleep').value);
+      state.bio.focus = Number(document.getElementById('bioFocus').value);
+      state.bio.calm = Number(document.getElementById('bioCalm').value);
+
+      document.getElementById('bioSleepVal').textContent = `${state.bio.sleep} / 5`;
+      document.getElementById('bioFocusVal').textContent = `${state.bio.focus} / 5`;
+      document.getElementById('bioCalmVal').textContent = `${state.bio.calm} / 5`;
+
+      const score = getBioScore();
+      const badge = document.getElementById('bioScoreBadge');
+      const verdict = document.getElementById('bioVerdictBox');
+
+      if (score >= 75) {
+        badge.textContent = `${score}% 止水巔峰`;
+        badge.className = 'text-xs font-mono font-bold px-2 py-0.5 rounded bg-jade-500/20 text-jade-400';
+        verdict.innerHTML = '✅ <strong>心如止水：</strong>前額葉專注度理想，可按標準風控執行系統內交易。';
+      } else if (score >= 60) {
+        badge.textContent = `${score}% 尚可戒備`;
+        badge.className = 'text-xs font-mono font-bold px-2 py-0.5 rounded bg-amber-500/20 text-amber-300';
+        verdict.innerHTML = '⚡ <strong>微瀾狀態：</strong>只准出手確定性最高嘅 A+ 掃盤結構，嚴禁勉強做 B 級單。';
+      } else {
+        badge.textContent = `${score}% 守勢減半`;
+        badge.className = 'text-xs font-mono font-bold px-2 py-0.5 rounded bg-crimson-500/20 text-crimson-400';
+        verdict.innerHTML = '🛑 <strong>神經疲勞 / 情緒波動：</strong>道場已自動將倉位速算器鎖定 <strong>0.5x 減半注碼</strong>，建議今日只睇盤唔落單！';
+      }
+
+      saveState();
+      updateReadinessAndAlerts();
+      calculatePosition();
+    }
+
+    function updateReadinessAndAlerts() {
+      const checkRatio = state.checkedIds.length / CHECKLIST_ITEMS.length;
+      const bioRatio = getBioScore() / 100;
+      const combined = Math.round((checkRatio * 0.7 + bioRatio * 0.3) * 100);
+
+      document.getElementById('readinessPercent').textContent = `${combined}%`;
+      document.getElementById('readinessSubtext').textContent = `檢核 ${state.checkedIds.length}/${CHECKLIST_ITEMS.length}`;
+      document.getElementById('navCheckBadge').textContent = `${state.checkedIds.length}/13`;
+
+      const circumference = 314.16;
+      const offset = circumference - (combined / 100) * circumference;
+      const ring = document.getElementById('readinessRingCircle');
+      ring.style.strokeDashoffset = offset;
+
+      const stance = document.getElementById('stanceBadge');
+      if (state.checkedIds.length >= 10 && getBioScore() >= 60) {
+        ring.setAttribute('stroke', '#10B981');
+        stance.textContent = '二天一流・准許拔刀';
+        stance.className = 'text-[11px] px-2 py-0.5 rounded bg-jade-500/20 text-jade-400 border border-jade-500/30 font-medium';
+      } else if (state.checkedIds.length >= 6) {
+        ring.setAttribute('stroke', '#D4AF37');
+        stance.textContent = '校準中・審慎觀望';
+        stance.className = 'text-[11px] px-2 py-0.5 rounded bg-gold-500/20 text-gold-300 border border-gold-500/30 font-medium';
+      } else {
+        ring.setAttribute('stroke', '#C93B3B');
+        stance.textContent = '未校準・嚴禁拔刀';
+        stance.className = 'text-[11px] px-2 py-0.5 rounded bg-crimson-500/20 text-crimson-300 border border-crimson-500/30 font-medium';
+      }
+
+      const propMult = getPropDrawdownMultiplier();
+      const banner = document.getElementById('defensiveAlertBanner');
+      if (getBioScore() < 60 || propMult < 1) {
+        banner.classList.remove('hidden');
+        const reasons = [];
+        if (getBioScore() < 60) reasons.push(`身心自檢僅 ${getBioScore()}%`);
+        if (propMult < 1) reasons.push(`帳戶觸及武藏退守減注線 (${propMult}x)`);
+        document.getElementById('defensiveBannerTitle').textContent = `⚠️ 武藏「守勢戒備模式」啟動中（${reasons.join(' ＋ ')}）`;
+      } else {
+        banner.classList.add('hidden');
+      }
+    }
+
+    function nextMusashiQuote() {
+      state.quoteIdx = (state.quoteIdx + 1) % MUSASHI_QUOTES.length;
+      const item = MUSASHI_QUOTES[state.quoteIdx];
+      document.getElementById('quoteText').textContent = item.q;
+      document.getElementById('quoteTradingNote').textContent = 'Trading 啟示：' + item.note;
+      saveState();
+    }
+
+    // =========================================================================
+    // 7. SCROLLS & 13-ITEM CHECKLIST
+    // =========================================================================
+    function filterScrolls(filterId) {
+      document.querySelectorAll('.scroll-pill').forEach(btn => {
+        const active = btn.dataset.scroll === filterId;
+        btn.className = `scroll-pill px-3 py-1.5 rounded-full text-xs font-medium transition ${
+          active ? 'bg-gold-500 text-ink-950 font-bold' : 'bg-ink-800 text-gray-300 hover:bg-ink-700'
+        }`;
+      });
+      const list = filterId === 'all' ? SCROLLS_DATA : SCROLLS_DATA.filter(s => s.id === filterId);
+      document.getElementById('scrollsContainer').innerHTML = list.map(s => `
+        <div class="zen-card rounded-2xl p-5 space-y-3">
+          <span class="inline-block text-xs font-mono px-2.5 py-0.5 rounded border ${s.color}">${s.badge}</span>
+          <h3 class="font-serif font-bold text-lg text-white">${s.title}</h3>
+          <p class="text-xs text-gray-400 leading-relaxed"><strong class="text-gray-200">兵法原意：</strong>${s.orig}</p>
+          <p class="text-xs sm:text-sm text-gray-200 leading-relaxed"><strong class="text-gold-300">盤感與風控實戰：</strong>${s.trading}</p>
+          <div class="p-3 rounded-xl bg-ink-950 border border-ink-800 text-xs text-gray-300 leading-relaxed">
+            <strong class="text-jade-400">🎯 黃金 / 期貨針對性細節：</strong>${s.goldVsIndex}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderChecklist() {
+      const cats = ['全部', ...new Set(CHECKLIST_ITEMS.map(i => i.cat))];
+      document.getElementById('checklistCatBar').innerHTML = cats.map(c => {
+        const active = state.checklistCat === c;
+        return `<button onclick="setChecklistCat('${c}')" class="px-3 py-1.5 rounded-full text-xs font-medium shrink-0 transition ${
+          active ? 'bg-gold-500 text-ink-950 font-bold' : 'bg-ink-800 text-gray-300 hover:bg-ink-700'
+        }">${c}</button>`;
+      }).join('');
+
+      const filtered = state.checklistCat === '全部'
+        ? CHECKLIST_ITEMS
+        : CHECKLIST_ITEMS.filter(i => i.cat === state.checklistCat);
+
+      document.getElementById('checklistContainer').innerHTML = filtered.map(item => {
+        const checked = state.checkedIds.includes(item.id);
+        return `
+          <div onclick="toggleCheckItem('${item.id}')"
+            class="zen-card zen-card-hover rounded-xl p-4 cursor-pointer flex items-start gap-3.5 select-none transition ${checked ? 'border-jade-500/40 bg-jade-900/15' : ''}">
+            <div class="mt-0.5 w-5 h-5 rounded-md border flex items-center justify-center shrink-0 transition ${
+              checked ? 'bg-jade-500 border-jade-400 text-ink-950 font-bold text-xs' : 'border-gray-500 bg-ink-950'
+            }">
+              ${checked ? '✓' : ''}
+            </div>
+            <div class="flex-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-ink-800 text-gold-300">${item.cat}</span>
+                <h4 class="font-semibold text-sm sm:text-base ${checked ? 'line-through text-gray-400' : 'text-white'}">${item.label}</h4>
+              </div>
+              <p class="text-xs text-gray-400 mt-1 leading-relaxed">${item.sub}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('dailyChecklistNote').value = state.dailyNote || '';
+    }
+
+    function setChecklistCat(cat) {
+      state.checklistCat = cat;
+      saveState();
+      renderChecklist();
+    }
+
+    function toggleCheckItem(id) {
+      if (state.checkedIds.includes(id)) {
+        state.checkedIds = state.checkedIds.filter(x => x !== id);
+      } else {
+        state.checkedIds.push(id);
+      }
+      saveState();
+      renderChecklist();
+      updateReadinessAndAlerts();
+    }
+
+    function saveChecklistNote() {
+      state.dailyNote = document.getElementById('dailyChecklistNote').value;
+      saveState();
+    }
+
+    function copyChecklistMarkdown() {
+      const today = new Date().toISOString().slice(0, 10);
+      let md = `## ⚔️ 《五輪書・交易道場 Pro》檢核紀錄 (${today})\n`;
+      md += `- **身心止水度：** ${getBioScore()}%\n`;
+      md += `- **檢核完成度：** ${state.checkedIds.length} / ${CHECKLIST_ITEMS.length}\n\n`;
+      CHECKLIST_ITEMS.forEach(item => {
+        const mark = state.checkedIds.includes(item.id) ? '[x]' : '[ ]';
+        md += `- ${mark} **${item.label}** (${item.cat})\n`;
+      });
+      if (state.dailyNote) md += `\n### 盤前備忘\n${state.dailyNote}\n`;
+      copyTextSafe(md, '📋 已複製 Markdown 覆盤紀錄到剪貼簿！');
+    }
+
+    // =========================================================================
+    // 8. CUSTOM MODAL CONTROLLER (REPLACES NATIVE CONFIRM/ALERT)
+    // =========================================================================
+    let pendingModalType = null;
+    function openResetModal(type) {
+      pendingModalType = type;
+      const modal = document.getElementById('confirmModal');
+      const title = document.getElementById('confirmModalTitle');
+      const desc = document.getElementById('confirmModalDesc');
+      const btn = document.getElementById('confirmModalActionBtn');
+
+      if (type === 'checklist') {
+        title.textContent = '重置新交易日檢核表？';
+        desc.textContent = '將清空今日已剔選嘅 13 項風控檢核與盤前備忘，迎接新一個交易日。';
+        btn.onclick = () => {
+          state.checkedIds = [];
+          state.dailyNote = '';
+          saveState();
+          renderChecklist();
+          updateReadinessAndAlerts();
+          closeConfirmModal();
+          showToast('已重置新交易日檢核表');
+        };
+      } else if (type === 'journal') {
+        title.textContent = '清空所有四象限覆盤紀錄？';
+        desc.textContent = '此操作將清除歷史覆盤紀錄（建議先按匯出 CSV 或 JSON 備份）。';
+        btn.onclick = () => {
+          state.journal = [];
+          saveState();
+          renderJournal();
+          closeConfirmModal();
+          showToast('已清空覆盤歷史庫');
+        };
+      }
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeConfirmModal() {
+      const modal = document.getElementById('confirmModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // =========================================================================
+    // 9. PROP FIRM SHIELD + POSITION & R:R CALCULATOR + TIMERS + 528HZ BELL
+    // =========================================================================
+    function getPropDrawdownMultiplier() {
+      const init = Math.max(1, Number(state.prop.initSize) || 100000);
+      const eq = Number(state.prop.currEquity) || init;
+      const ddPct = Math.max(0, ((init - eq) / init) * 100);
+      if (ddPct >= Number(state.prop.maxDD)) return 0;
+      if (ddPct >= 6) return 0.25;
+      if (ddPct >= 3) return 0.5;
+      return 1.0;
+    }
+
+    function calcPropBuffer() {
+      state.prop.initSize = Number(document.getElementById('propInitSize').value) || 100000;
+      state.prop.currEquity = Number(document.getElementById('propCurrEquity').value) || 100000;
+      state.prop.dailyDD = Number(document.getElementById('propDailyDDPct').value) || 5;
+      state.prop.maxDD = Number(document.getElementById('propMaxDDPct').value) || 10;
+
+      const init = state.prop.initSize;
+      const eq = state.prop.currEquity;
+      const ddUSD = Math.max(0, init - eq);
+      const ddPct = (ddUSD / init) * 100;
+      const maxDDUSD = init * (state.prop.maxDD / 100);
+      const floorEquity = init - maxDDUSD;
+      const remBuffer = Math.max(0, eq - floorEquity);
+
+      document.getElementById('propCurrDDDisplay').textContent = `$${ddUSD.toLocaleString()} (${ddPct.toFixed(2)}%)`;
+      document.getElementById('propRemBufferDisplay').textContent = `$${remBuffer.toLocaleString()}`;
+      document.getElementById('propFloorPriceDisplay').textContent = `爆煲底線：$${floorEquity.toLocaleString()} | 每日限虧：$${(init * state.prop.dailyDD / 100).toLocaleString()}`;
+
+      const barPct = Math.min(100, (ddPct / Math.max(0.1, state.prop.maxDD)) * 100);
+      const barEl = document.getElementById('propDDBar');
+      barEl.style.width = `${barPct}%`;
+
+      const mult = getPropDrawdownMultiplier();
+      const shieldBadge = document.getElementById('propShieldBadge');
+      const dashTier = document.getElementById('dashPropTier');
+
+      if (mult === 0) {
+        barEl.className = 'h-full bg-crimson-500';
+        shieldBadge.textContent = '🛑 觸及最大回撤・強制停機';
+        shieldBadge.className = 'self-start sm:self-auto px-3 py-1 rounded-full text-xs font-mono font-bold bg-crimson-500/25 text-crimson-300 border border-crimson-500/40';
+        dashTier.textContent = '觸底封刀 (0x)';
+        dashTier.className = 'text-base font-bold text-crimson-400 mt-1';
+      } else if (mult === 0.25) {
+        barEl.className = 'h-full bg-crimson-400';
+        shieldBadge.textContent = '⚠️ 深度退守階梯 (自動 0.25x 注碼)';
+        shieldBadge.className = 'self-start sm:self-auto px-3 py-1 rounded-full text-xs font-mono font-bold bg-crimson-500/20 text-crimson-300 border border-crimson-500/40';
+        dashTier.textContent = '深度退守 (0.25x)';
+        dashTier.className = 'text-base font-bold text-crimson-400 mt-1';
+      } else if (mult === 0.5) {
+        barEl.className = 'h-full bg-amber-400';
+        shieldBadge.textContent = '🛡️ 武藏退守階梯 (回撤 ≥3% 自動 0.5x)';
+        shieldBadge.className = 'self-start sm:self-auto px-3 py-1 rounded-full text-xs font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40';
+        dashTier.textContent = '退守減半 (0.5x)';
+        dashTier.className = 'text-base font-bold text-amber-300 mt-1';
+      } else {
+        barEl.className = 'h-full bg-jade-500';
+        shieldBadge.textContent = '✅ 標準進擊階梯 (1.0x 風險)';
+        shieldBadge.className = 'self-start sm:self-auto px-3 py-1 rounded-full text-xs font-mono font-bold bg-jade-500/20 text-jade-400 border border-jade-500/30';
+        dashTier.textContent = '標準進擊 (1.0x)';
+        dashTier.className = 'text-base font-bold text-jade-400 mt-1';
+      }
+
+      const baseRiskPct = Number(document.getElementById('calcBaseRiskPct').value) || 0.5;
+      const effectiveOneR = Math.max(1, init * (baseRiskPct / 100) * (mult || 0.25));
+      const rStreak = (remBuffer / effectiveOneR).toFixed(1);
+      document.getElementById('propRBufferDisplay').textContent = `${rStreak} R (以實質單筆 $${Math.round(effectiveOneR)} 計)`;
+
+      saveState();
+      updateReadinessAndAlerts();
+      calculatePosition();
+    }
+
+    function calculatePosition() {
+      const inst = document.getElementById('calcInstrument').value;
+      const gradeMult = Number(document.getElementById('calcSetupGrade').value) || 1;
+      const baseRiskPct = Number(document.getElementById('calcBaseRiskPct').value) || 0.5;
+      const slDist = Math.max(0.1, Number(document.getElementById('calcSLDist').value) || 5);
+      const tpDist = Math.max(0.1, Number(document.getElementById('calcTPDist').value) || 10);
+
+      state.calc = { instrument: inst, grade: String(gradeMult), baseRisk: baseRiskPct, sl: slDist, tp: tpDist };
+      saveState();
+
+      const bioMult = getBioScore() < 60 ? 0.5 : 1.0;
+      const propMult = getPropDrawdownMultiplier();
+      const totalMult = gradeMult * bioMult * propMult;
+
+      document.getElementById('calcActiveMultiplierTag').textContent = `綜合風控倍數: ${totalMult.toFixed(2)}x`;
+
+      const acctBase = Number(state.prop.initSize) || 100000;
+      const finalRiskPct = baseRiskPct * totalMult;
+      const finalRiskUSD = acctBase * (finalRiskPct / 100);
+
+      const pointValues = { XAUUSD: 100, MNQ: 2, NQ: 20, MES: 5, ES: 50 };
+      const unitLabels = {
+        XAUUSD: 'Lots (標準手)',
+        MNQ: '張合約 (Contracts)',
+        NQ: '張合約 (Contracts)',
+        MES: '張合約 (Contracts)',
+        ES: '張合約 (Contracts)'
+      };
+      const ptVal = pointValues[inst] || 100;
+
+      const rawSize = finalRiskUSD / (slDist * ptVal);
+      const formattedSize = inst === 'XAUUSD' ? rawSize.toFixed(2) : Math.floor(rawSize);
+
+      document.getElementById('calcFinalRiskUSD').textContent = `$${finalRiskUSD.toFixed(0)} (${finalRiskPct.toFixed(2)}%)`;
+      document.getElementById('calcRecommendedSize').textContent = `${formattedSize} ${unitLabels[inst]}`;
+
+      const rr = tpDist / slDist;
+      const rrEl = document.getElementById('calcRRBadge');
+      if (totalMult === 0) {
+        rrEl.textContent = '🛑 帳戶已觸底・嚴禁開倉';
+        rrEl.className = 'font-mono font-bold text-sm text-crimson-400 tabular-nums';
+      } else if (rr < 2) {
+        rrEl.textContent = `1 : ${rr.toFixed(2)} ❌ 低於 1:2 棄單觀望！`;
+        rrEl.className = 'font-mono font-bold text-sm text-crimson-400 tabular-nums';
+      } else {
+        rrEl.textContent = `1 : ${rr.toFixed(2)} ✅ 合規准許出擊`;
+        rrEl.className = 'font-mono font-bold text-sm text-jade-400 tabular-nums';
+      }
+    }
+
+    // 4-4-4-4 Enso Box Breathing
+    let breathInterval = null;
+    let breathStep = 0;
+    function toggleBreathing() {
+      const circle = document.getElementById('ensoCircle');
+      const txt = document.getElementById('breathPhaseText');
+      const btn = document.getElementById('breathBtn');
+
+      if (breathInterval) {
+        clearInterval(breathInterval);
+        breathInterval = null;
+        circle.style.transform = 'scale(1)';
+        circle.style.boxShadow = 'none';
+        txt.textContent = '準備調息';
+        btn.textContent = '開始 4 秒止水調息';
+        return;
+      }
+
+      const phases = [
+        { label: '吸氣 4秒', scale: 'scale(1.38)', border: 'rgba(56,189,248,0.9)', glow: '0 0 32px rgba(56,189,248,0.35)' },
+        { label: '屏息 4秒', scale: 'scale(1.38)', border: 'rgba(212,175,55,0.95)', glow: '0 0 36px rgba(212,175,55,0.4)' },
+        { label: '呼氣 4秒', scale: 'scale(0.88)', border: 'rgba(16,185,129,0.85)', glow: '0 0 18px rgba(16,185,129,0.25)' },
+        { label: '止水 4秒', scale: 'scale(0.88)', border: 'rgba(148,163,184,0.6)', glow: 'none' }
+      ];
+      btn.textContent = '停止調息';
+      const runPhase = () => {
+        const p = phases[breathStep % 4];
+        txt.textContent = p.label;
+        circle.style.transform = p.scale;
+        circle.style.borderColor = p.border;
+        circle.style.boxShadow = p.glow;
+        breathStep++;
+      };
+      runPhase();
+      breathInterval = setInterval(runPhase, 4000);
+    }
+
+    // 528Hz Zen Bell Chime (Web Audio API)
+    function playZenBell() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AudioCtx();
+        const now = ctx.currentTime;
+
+        const osc1 = ctx.createOscillator();
+        const osc2 = ctx.createOscillator();
+        const gain = ctx.createGain();
+
+        osc1.type = 'sine';
+        osc1.frequency.setValueAtTime(528, now);
+        osc2.type = 'sine';
+        osc2.frequency.setValueAtTime(1056, now);
+
+        gain.gain.setValueAtTime(0.18, now);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.4);
+
+        osc1.connect(gain);
+        osc2.connect(gain);
+        gain.connect(ctx.destination);
+
+        osc1.start(now);
+        osc2.start(now);
+        osc1.stop(now + 2.4);
+        osc2.stop(now + 2.4);
+      } catch (e) {}
+    }
+
+    // 30-Minute Anti-Tilt Cooldown Timer
+    let tiltInterval = null;
+    let tiltSeconds = 1800;
+    function renderTiltTime() {
+      const m = String(Math.floor(tiltSeconds / 60)).padStart(2, '0');
+      const s = String(tiltSeconds % 60).padStart(2, '0');
+      document.getElementById('tiltTimerDisplay').textContent = `${m}:${s}`;
+    }
+
+    function toggleTiltTimer() {
+      const btn = document.getElementById('tiltStartBtn');
+      const sub = document.getElementById('tiltStatusSub');
+      if (tiltInterval) {
+        clearInterval(tiltInterval);
+        tiltInterval = null;
+        btn.textContent = '繼續封刀計時';
+        return;
+      }
+      playZenBell();
+      btn.textContent = '暫停封刀計時';
+      sub.textContent = '🔥 枕頭壓制生效中：嚴禁打開落單視窗，離開座位行下飲水！';
+      tiltInterval = setInterval(() => {
+        if (tiltSeconds > 0) {
+          tiltSeconds--;
+          renderTiltTime();
+        } else {
+          clearInterval(tiltInterval);
+          tiltInterval = null;
+          playZenBell();
+          btn.textContent = '啟動封刀 30 分鐘';
+          sub.textContent = '✅ 30 分鐘冷靜完畢，請重新做身心自檢再決定是否收工。';
+          showToast('鐘聲響起：30 分鐘封刀冷靜已完成');
+        }
+      }, 1000);
+    }
+
+    function resetTiltTimer() {
+      clearInterval(tiltInterval);
+      tiltInterval = null;
+      tiltSeconds = 1800;
+      renderTiltTime();
+      document.getElementById('tiltStartBtn').textContent = '啟動封刀 30 分鐘';
+      document.getElementById('tiltStatusSub').textContent = '連輸兩筆或出現報復心態時啟動，截斷上頭 Tilt';
+    }
+
+    // =========================================================================
+    // 10. 4-QUADRANT SCORECARD & JOURNAL
+    // =========================================================================
+    const QUADRANT_META = {
+      Q1: { title: '正道之勝 (Good Win)', pts: 10, badge: 'bg-jade-500/20 text-jade-300 border-jade-500/40' },
+      Q2: { title: '兵家常事 (Good Loss)', pts: 8, badge: 'bg-sky-500/20 text-sky-300 border-sky-500/40' },
+      Q3: { title: '僥倖毒藥 (Bad Win)', pts: -15, badge: 'bg-amber-500/20 text-amber-300 border-amber-500/40' },
+      Q4: { title: '破戒人禍 (Bad Loss)', pts: -10, badge: 'bg-crimson-500/20 text-crimson-300 border-crimson-500/40' }
+    };
+
+    function selectQuadrant(q) {
+      state.selectedQuadrant = q;
+      const styles = {
+        Q1: 'border-jade-500 bg-jade-500/15 text-jade-300',
+        Q2: 'border-sky-500 bg-sky-500/15 text-sky-300',
+        Q3: 'border-amber-500 bg-amber-500/15 text-amber-300',
+        Q4: 'border-crimson-500 bg-crimson-500/15 text-crimson-300'
+      };
+      document.querySelectorAll('.q-btn').forEach(btn => {
+        const k = btn.dataset.q;
+        btn.className = `q-btn p-2.5 rounded-xl border text-left text-xs transition ${
+          k === q ? styles[k] : 'border-ink-700 bg-ink-950 text-gray-400 hover:text-gray-200'
+        }`;
+      });
+    }
+
+    function addJournalEntry() {
+      const asset = document.getElementById('jAsset').value;
+      const pnl = document.getElementById('jPnL').value.trim() || '0R';
+      const demon = document.getElementById('jDemon').value;
+      const note = document.getElementById('jNote').value.trim();
+      const q = state.selectedQuadrant;
+      const meta = QUADRANT_META[q];
+
+      const entry = {
+        id: Date.now(),
+        ts: new Date().toLocaleString('zh-HK', { hour12: false }),
+        asset,
+        pnl,
+        quadrant: q,
+        pts: meta.pts,
+        demon,
+        note
+      };
+
+      state.journal.unshift(entry);
+      document.getElementById('jPnL').value = '';
+      document.getElementById('jNote').value = '';
+      saveState();
+      renderJournal();
+      showToast(`已寫入覆盤（紀律積分 ${meta.pts > 0 ? '+' + meta.pts : meta.pts}）`);
+    }
+
+    function deleteJournalEntry(id) {
+      state.journal = state.journal.filter(e => e.id !== id);
+      saveState();
+      renderJournal();
+    }
+
+    function renderJournal() {
+      const list = state.journal || [];
+      let totalPts = 0, q1 = 0, q2 = 0, q3 = 0, q4 = 0;
+      const demonCounts = {};
+
+      list.forEach(item => {
+        totalPts += Number(item.pts) || 0;
+        if (item.quadrant === 'Q1') q1++;
+        if (item.quadrant === 'Q2') q2++;
+        if (item.quadrant === 'Q3') q3++;
+        if (item.quadrant === 'Q4') q4++;
+        if (item.demon && !item.demon.startsWith('無違規')) {
+          demonCounts[item.demon] = (demonCounts[item.demon] || 0) + 1;
+        }
+      });
+
+      const goodRate = list.length ? Math.round(((q1 + q2) / list.length) * 100) : 0;
+      document.getElementById('statTotalScore').textContent = `${totalPts > 0 ? '+' : ''}${totalPts} pts`;
+      document.getElementById('statGoodRate').textContent = list.length ? `知行合一率: ${goodRate}% (${list.length}單)` : '知行合一率: --%';
+      document.getElementById('statQ1').textContent = `${q1} 單`;
+      document.getElementById('statQ2').textContent = `${q2} 單`;
+      document.getElementById('statQ3').textContent = `${q3} 單`;
+      document.getElementById('statQ4').textContent = `${q4} 單`;
+      document.getElementById('dashJournalScore').textContent = `${totalPts > 0 ? '+' : ''}${totalPts} pts (${list.length} 單)`;
+
+      const sortedDemons = Object.entries(demonCounts).sort((a, b) => b[1] - a[1]);
+      document.getElementById('topDemonDiagnosis').textContent = sortedDemons.length
+        ? `${sortedDemons[0][0]}（累計犯戒 ${sortedDemons[0][1]} 次）`
+        : '尚無違規紀錄 — 保持無心執行';
+
+      const container = document.getElementById('journalList');
+      if (!list.length) {
+        container.innerHTML = `<div class="p-8 text-center text-xs text-gray-500 border border-dashed border-ink-700 rounded-xl">尚未有交易覆盤紀錄。每做完一單花 5 秒誠實定性，累積你嘅執行力資產。</div>`;
+        return;
+      }
+
+      container.innerHTML = list.map(item => {
+        const meta = QUADRANT_META[item.quadrant] || QUADRANT_META.Q1;
+        return `
+          <div class="p-3.5 rounded-xl bg-ink-950 border border-ink-800 flex items-start justify-between gap-3">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-[11px] font-mono px-2 py-0.5 rounded border ${meta.badge}">${meta.title} (${item.pts > 0 ? '+' + item.pts : item.pts})</span>
+                <span class="font-mono font-bold text-xs sm:text-sm text-white">${item.asset}</span>
+                <span class="font-mono text-xs text-gold-300">${item.pnl}</span>
+                <span class="text-[10px] text-gray-500 font-mono">${item.ts}</span>
+              </div>
+              <div class="text-xs text-gray-400">${item.demon}</div>
+              ${item.note ? `<p class="text-xs text-gray-200 pt-0.5">「${item.note}」</p>` : ''}
+            </div>
+            <button onclick="deleteJournalEntry(${item.id})" class="text-gray-500 hover:text-crimson-400 text-xs px-1.5 no-print" title="刪除此筆">✕</button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function exportJournalCSV() {
+      if (!state.journal.length) return showToast('目前無覆盤數據可匯出');
+      const headers = ['時間', '品種方向', '盈虧', '四象限', '紀律積分', '心魔檢討', '筆記'];
+      const rows = state.journal.map(e => [
+        e.ts, e.asset, e.pnl, (QUADRANT_META[e.quadrant] || {}).title || e.quadrant, e.pts, e.demon, (e.note || '').replace(/"/g, '""')
+      ].map(v => `"${v}"`).join(','));
+      const csv = '\uFEFF' + [headers.join(','), ...rows].join('\n');
+      downloadBlob(csv, `gorin_journal_${new Date().toISOString().slice(0, 10)}.csv`, 'text/csv;charset=utf-8;');
+      showToast('已匯出 CSV 覆盤報表');
+    }
+
+    function exportJournalJSON() {
+      const data = JSON.stringify(state, null, 2);
+      downloadBlob(data, `gorin_dojo_backup_${new Date().toISOString().slice(0, 10)}.json`, 'application/json');
+      showToast('已匯出完整道場 JSON 備份');
+    }
+
+    function downloadBlob(content, filename, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    // =========================================================================
+    // 11. DOKKODO 21 PRECEPTS
+    // =========================================================================
+    function renderDokkodo() {
+      document.getElementById('dokkodoGrid').innerHTML = DOKKODO_21.map((item, idx) => `
+        <div class="zen-card zen-card-hover rounded-2xl p-4 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-mono text-gold-300 px-2 py-0.5 rounded bg-gold-500/10 border border-gold-500/25">${item.n}</span>
+            <span class="text-[11px] font-mono text-gray-500">#${String(idx + 1).padStart(2, '0')}</span>
+          </div>
+          <h4 class="font-serif font-bold text-base text-white">「${item.orig}」</h4>
+          <p class="text-xs text-gray-300 leading-relaxed">${item.trade}</p>
+        </div>
+      `).join('');
+    }
+
+    function drawRandomDokkodo() {
+      const pick = DOKKODO_21[Math.floor(Math.random() * DOKKODO_21.length)];
+      const box = document.getElementById('dokkodoSpotlight');
+      box.classList.add('scale-[0.98]', 'opacity-75');
+      setTimeout(() => {
+        document.getElementById('dokkodoSpotNum').textContent = pick.n;
+        document.getElementById('dokkodoSpotOrig').textContent = `「${pick.orig}」`;
+        document.getElementById('dokkodoSpotTrans').textContent = `Trading 戒律：${pick.trade}`;
+        box.classList.remove('scale-[0.98]', 'opacity-75');
+      }, 150);
+      playZenBell();
+    }
+
+    // =========================================================================
+    // 12. DYNAMIC 512x512 PNG/SVG ICON + PWA MANIFEST & INSTALL MODAL
+    // =========================================================================
+    let deferredInstallPrompt = null;
+
+    function openPwaModal() {
+      const m = document.getElementById('pwaModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closePwaModal() {
+      const m = document.getElementById('pwaModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    async function runNativeInstallPrompt() {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      document.getElementById('nativeInstallTriggerBtn').classList.add('hidden');
+      closePwaModal();
+    }
+
+    function setupKamonPWA() {
+      const svgDataUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(KAMON_ICON_SVG);
+
+      // Set modal preview icon immediately
+      const previewImg = document.getElementById('pwaPreviewImg');
+      if (previewImg) previewImg.src = svgDataUrl;
+
+      // Attach instant SVG Favicon
+      let favLink = document.querySelector('link[rel="icon"]');
+      if (!favLink) {
+        favLink = document.createElement('link');
+        favLink.rel = 'icon';
+        document.head.appendChild(favLink);
+      }
+      favLink.href = svgDataUrl;
+
+      // Render crisp 512x512 PNG via offscreen Canvas so iOS Safari apple-touch-icon & Android PWA Home Screen render full metallic gradients cleanly
+      const img = new Image();
+      img.onload = () => {
+        try {
+          const canvas = document.createElement('canvas');
+          canvas.width = 512;
+          canvas.height = 512;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, 512, 512);
+          const pngDataUrl = canvas.toDataURL('image/png');
+
+          if (previewImg) previewImg.src = pngDataUrl;
+
+          const appleLink = document.createElement('link');
+          appleLink.rel = 'apple-touch-icon';
+          appleLink.sizes = '512x512';
+          appleLink.href = pngDataUrl;
+          document.head.appendChild(appleLink);
+
+          attachManifest(pngDataUrl, svgDataUrl);
+        } catch (err) {
+          attachManifest(svgDataUrl, svgDataUrl);
+        }
+      };
+      img.onerror = () => attachManifest(svgDataUrl, svgDataUrl);
+      img.src = svgDataUrl;
+
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        const nativeBtn = document.getElementById('nativeInstallTriggerBtn');
+        if (nativeBtn) nativeBtn.classList.remove('hidden');
+      });
+    }
+
+    function attachManifest(pngUrl, svgUrl) {
+      try {
+        const manifest = {
+          name: '五輪書・交易道場 Pro (v2.5)',
+          short_name: '五輪交易道場',
+          description: '宮本武藏《五輪書》與《獨行道》XAUUSD 黃金及指數期貨實戰風控系統',
+          start_url: './',
+          display: 'standalone',
+          background_color: '#07080C',
+          theme_color: '#07080C',
+          orientation: 'portrait-primary',
+          icons: [
+            { src: pngUrl, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
+            { src: pngUrl, sizes: '512x512', type: 'image/png', purpose: 'any maskable' },
+            { src: svgUrl, sizes: 'any', type: 'image/svg+xml', purpose: 'any' }
+          ]
+        };
+        const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+        const link = document.createElement('link');
+        link.rel = 'manifest';
+        link.href = URL.createObjectURL(blob);
+        document.head.appendChild(link);
+
+        // Register Offline-Capable Service Worker when served over HTTP/HTTPS
+        if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+          const swCode = `
+            const CACHE_NAME = 'gorin-dojo-pro-v2-5';
+            self.addEventListener('install', e => self.skipWaiting());
+            self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
+            self.addEventListener('fetch', e => {
+              e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
+            });
+          `;
+          const swBlob = new Blob([swCode], { type: 'application/javascript' });
+          navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+        }
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // 13. INITIALIZATION
+    // =========================================================================
+    function initApp() {
+      // Mount crisp 44px Header Kamon Emblem from unified generator
+      const headerMount = document.getElementById('headerKamonMount');
+      if (headerMount) {
+        headerMount.innerHTML = buildKamonSVG('hdr', false);
+      }
+
+      loadState();
+      setupKamonPWA();
+
+      // Trigger randomized 2.5s cinematic splash intro on every cold load
+      playRandomSplash(false);
+
+      // Hydrate UI controls from saved state
+      document.getElementById('bioSleep').value = state.bio.sleep;
+      document.getElementById('bioFocus').value = state.bio.focus;
+      document.getElementById('bioCalm').value = state.bio.calm;
+
+      document.getElementById('propInitSize').value = state.prop.initSize;
+      document.getElementById('propCurrEquity').value = state.prop.currEquity;
+      document.getElementById('propDailyDDPct').value = state.prop.dailyDD;
+      document.getElementById('propMaxDDPct').value = state.prop.maxDD;
+
+      document.getElementById('calcInstrument').value = state.calc.instrument;
+      document.getElementById('calcSetupGrade').value = state.calc.grade;
+      document.getElementById('calcBaseRiskPct').value = state.calc.baseRisk;
+      document.getElementById('calcSLDist').value = state.calc.sl;
+      document.getElementById('calcTPDist').value = state.calc.tp;
+
+      // Render all views
+      filterScrolls('all');
+      renderChecklist();
+      renderDokkodo();
+      selectQuadrant(state.selectedQuadrant || 'Q1');
+      renderJournal();
+      updateBioCheck();
+      calcPropBuffer();
+      updateClockAndRadar();
+      switchTab(state.activeTab || 'dashboard');
+
+      setInterval(updateClockAndRadar, 1000);
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
